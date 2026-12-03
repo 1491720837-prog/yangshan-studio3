@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173c35">
+  <title>沪上开物志 · 馆内玩法3D概念演示</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="demo-app">
+    <header class="demo-header">
+      <div class="brand"><span>STUDIO 3</span><div><b>馆内玩法 · 3D概念演示</b><small>沪上开物志 / 从洋山出发</small></div></div>
+      <div class="mode-switch" role="group" aria-label="选择玩法">
+        <button type="button" class="active" data-mode="solo" aria-pressed="true">单人游玩</button>
+        <button type="button" data-mode="multi" aria-pressed="false">多人游玩</button>
+      </div>
+      <div class="concept-tag">概念场景 · 非实际馆内尺寸</div>
+    </header>
+
+    <section class="demo-body">
+      <div class="scene-column">
+        <div class="scene-stage" id="three-stage" aria-label="立体场馆互动演示">
+          <div class="scene-copy">
+            <span id="scene-kicker">单人游玩 · 01</span>
+            <h1 id="scene-title">从洋山接下一趟任务</h1>
+            <p id="scene-body">同一名游客沿剧情提示移动，在不同展项前继续处理同一只箱。</p>
+          </div>
+          <div class="scene-legend" aria-label="图例">
+            <span><i class="legend-a"></i>当前玩家</span>
+            <span id="legend-b" hidden><i class="legend-b"></i>接力玩家</span>
+            <span><i class="legend-box"></i>数字运单</span>
+          </div>
+          <div class="view-tip">拖动旋转 · 滚轮缩放</div>
+          <div class="loading" id="loading">正在搭建立体场馆…</div>
+        </div>
+
+        <div class="step-strip">
+          <button type="button" class="nav-button" id="previous" aria-label="上一步">←</button>
+          <div class="step-list" id="step-list" aria-label="演示步骤"></div>
+          <button type="button" class="nav-button" id="next" aria-label="下一步">→</button>
+          <button type="button" class="play-button" id="autoplay" aria-pressed="false"><span>▶</span> 自动播放</button>
+        </div>
+      </div>
+
+      <aside class="interface-panel">
+        <div class="panel-head">
+          <span>当前步骤下的手机状态</span>
+          <b id="step-count">01 / 05</b>
+        </div>
+        <div class="phone-stack" id="phone-stack"></div>
+        <div class="mode-note">
+          <span id="mode-note-label">单人玩法</span>
+          <p id="mode-note-text">一个人完成发箱、移动、接收和签收，剧情成为参观路线。</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <script src="vendor/three.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

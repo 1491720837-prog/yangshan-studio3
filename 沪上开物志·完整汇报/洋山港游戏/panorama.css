@@ -1,0 +1,20 @@
+/* The stage supplies the aspect ratio. Embedded SVG images share one camera,
+   so rigs, shadows and shipping lanes stay attached to their painted plate. */
+.painting {
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #48675b;
+  background-image: url("assets/port-paint.webp");
+  background-size: cover;
+  background-position: center;
+}
+.painting > .painted-film {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}

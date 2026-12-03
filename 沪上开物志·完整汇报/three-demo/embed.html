@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4e8d2">
+  <title>馆内玩法 3D 演示</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="embed-view">
+  <main class="demo-app">
+    <section class="demo-body">
+      <div class="scene-column">
+        <div class="scene-stage" id="three-stage" aria-label="立体场馆互动演示">
+          <div class="scene-copy">
+            <span id="scene-kicker">单人游玩 · 01</span>
+            <h1 id="scene-title">在洋山展区接下数字运单</h1>
+            <p id="scene-body">玩家站在第4区展柜前确认任务，数字运单仍停留在发运站。</p>
+          </div>
+          <div class="scene-legend" aria-label="图例">
+            <span><i class="legend-a"></i>当前玩家</span>
+            <span id="legend-b" hidden><i class="legend-b"></i>接力玩家</span>
+            <span><i class="legend-box"></i>数字运单</span>
+          </div>
+          <div class="view-tip">拖动旋转 · 滚轮缩放</div>
+          <div class="loading" id="loading">正在搭建立体场馆…</div>
+        </div>
+        <div class="step-strip">
+          <button type="button" class="nav-button" id="previous" aria-label="上一步">←</button>
+          <div class="step-list" id="step-list" aria-label="演示步骤"></div>
+          <button type="button" class="nav-button" id="next" aria-label="下一步">→</button>
+          <button type="button" class="play-button" id="autoplay" aria-pressed="false"><span>▶</span> 自动播放</button>
+        </div>
+      </div>
+      <aside class="interface-panel">
+        <div class="embed-mode-row">
+          <strong>参与方式</strong>
+          <div class="mode-switch" role="group" aria-label="选择玩法">
+            <button type="button" class="active" data-mode="solo" aria-pressed="true">单人</button>
+            <button type="button" data-mode="multi" aria-pressed="false">多人</button>
+          </div>
+        </div>
+        <div class="panel-head"><span>当前步骤下的手机状态</span><b id="step-count">01 / 05</b></div>
+        <div class="phone-stack" id="phone-stack"></div>
+        <div class="mode-note">
+          <span id="mode-note-label">单人玩法</span>
+          <p id="mode-note-text">一个人完成发运、移动、接收和签收，剧情成为参观路线。</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <script src="vendor/three.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

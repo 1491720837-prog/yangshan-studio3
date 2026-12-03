@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142d28">
+<title>剧情编辑室 · 沪上开物志</title>
+<link rel="stylesheet" href="editor.css">
+<script defer src="voyage-story.js"></script>
+<script defer src="voyage-engine.js"></script>
+<script defer src="voyage-live.js"></script>
+<script defer src="editor.js"></script>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <span class="seal" aria-hidden="true">沪</span><span class="brand">沪上开物志</span><span class="product">剧情编辑室</span>
+  <div class="tools"><span id="draft-status" role="status">读取草稿…</span>
+    <button type="button" class="ghost" id="file-menu">文件</button>
+    <button type="button" class="ghost" id="save-draft">保存草稿</button>
+    <button type="button" class="ghost" id="preview" aria-expanded="false" aria-controls="preview-panel">试玩预览</button>
+    <button type="button" class="strong" id="publish">发布热更新</button>
+  </div>
+</div></header>
+<div class="notice" id="notice" role="status" hidden></div>
+<div class="notice" id="conflict" role="alert" hidden>发布版已被更新。核对新版与当前草稿后，再选择要保留的内容。
+  <button type="button" class="quiet" id="reconcile-live">载入新版</button> <button type="button" class="quiet" id="reconcile-draft">已核对，保留草稿</button>
+</div>
+<div class="frame"><aside class="side" id="sidebar"><div class="rail-top"><h2>剧情大纲</h2><button type="button" id="rail-toggle" class="rail-toggle" aria-expanded="false" aria-controls="outline">展开大纲</button></div><nav aria-label="剧情节点" id="outline"></nav></aside>
+<main class="canvas" id="main"><div class="canvas-inner"><div id="validation" role="alert" hidden></div><div id="crumb" class="crumb"></div><div id="page"></div></div></main></div>
+<aside id="preview-panel" aria-label="已发布剧情试玩" hidden><div class="preview-head"><h2>已发布版试玩</h2><div><button type="button" class="quiet" id="pop-preview">独立窗口 ↗</button> <button type="button" class="quiet" id="close-preview">收起</button></div></div><iframe id="preview-frame" title="已发布剧情试玩"></iframe></aside>
+<dialog id="file-dialog" aria-labelledby="file-title"><div class="dialog-head"><h2 id="file-title">剧情文件</h2><button type="button" id="file-close" class="quiet" aria-label="关闭文件菜单">关闭</button></div>
+<div class="dialog-body"><p>JSON 用于交换草稿。导出默认剧本脚本，可随游戏文件一起分发。</p>
+<p>若要发布到项目文件，在游戏目录运行 <code>node 预览服务.cjs</code>，从终端显示的本机网址打开编辑器和试玩。</p>
+<div class="actions"><button type="button" id="import-json">导入 JSON 到草稿…</button><button type="button" id="export-json">导出草稿 JSON</button><button type="button" id="export-js">导出默认剧本 voyage-story.js</button><button type="button" id="load-live">用已发布版替换草稿</button><button type="button" id="load-default">用内置版替换草稿</button></div></div></dialog>
+<input type="file" id="file-input" accept=".json,application/json" hidden>
+<noscript>请启用 JavaScript 使用剧情编辑器。</noscript>
+</body></html>

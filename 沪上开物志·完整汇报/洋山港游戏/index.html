@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#183b35">
+  <title>从洋山出发 · 沪上开物志</title>
+  <link rel="stylesheet" href="game.css">
+  <link rel="stylesheet" href="panorama.css">
+  <script src="voyage-story.js" defer></script>
+  <script src="voyage-engine.js" defer></script>
+  <script src="voyage-live.js" defer></script>
+  <script src="panorama.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div class="game-device" id="device">
+    <div class="painting" id="art" role="img" aria-label="洋山港工业画卷"></div>
+    <main id="app" class="screen-layer" tabindex="-1" aria-label="从洋山出发 · 互动航次"><p class="loading">正在打开航次…</p></main>
+    <div id="scan-message" role="status" aria-live="polite"></div>
+    <dialog id="journal" aria-labelledby="journal-title"><div class="sheet-head"><h2 id="journal-title">航次手册</h2><button id="close-journal" type="button" aria-label="关闭">×</button></div><div id="sheet-content"></div></dialog>
+    <noscript>请启用 JavaScript 以进入互动航次。</noscript>
+  </div>
+</body></html>

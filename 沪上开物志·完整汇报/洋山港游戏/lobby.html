@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173d3d">
+  <title>百年历程 · 选择故事</title>
+  <style>@charset "UTF-8";
+
+:root {
+  --ink: #172b2c;
+  --deep: #123a3b;
+  --teal: #1d5654;
+  --paper: #f3dfb4;
+  --cream: #fff2d0;
+  --ochre: #e8af52;
+  --brick: #a8452f;
+  --line: rgba(250, 225, 168, .58);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  background: #071f21;
+  color: var(--cream);
+  font-family: "Source Han Sans SC", "思源黑体 CN", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  overscroll-behavior: none;
+}
+
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.phone-shell {
+  position: relative;
+  width: min(100vw, 430px);
+  height: 100svh;
+  max-height: 932px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--deep);
+  box-shadow: 0 0 50px rgba(0, 0, 0, .45);
+}
+
+.lobby-backdrop,
+.lobby-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.lobby-backdrop {
+  background: url("assets/lobby-0feb194cb0.jpg") center / cover no-repeat;
+  transform: scale(1.015);
+}
+
+.lobby-shade {
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(7, 29, 30, .88) 0%, rgba(7, 29, 30, .28) 21%, rgba(7, 29, 30, .12) 52%, rgba(7, 29, 30, .9) 87%, #071d1f 100%),
+    linear-gradient(90deg, rgba(7, 29, 30, .24), transparent 24%, transparent 76%, rgba(7, 29, 30, .24));
+}
+
+.lobby-header {
+  height: 148px;
+  padding: max(22px, env(safe-area-inset-top)) 24px 14px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .65);
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: #f0c778;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.lobby-header h1 {
+  margin: 0;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 27px;
+  line-height: 1.25;
+  letter-spacing: .04em;
+}
+
+.lobby-header > p:last-child {
+  margin: 7px 0 0;
+  color: rgba(255, 242, 208, .82);
+  font-size: 12px;
+}
+
+.story-carousel {
+  height: calc(100% - 148px - 150px);
+  min-height: 390px;
+  display: grid;
+  align-items: center;
+}
+
+.story-track {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 44px 22px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 44px;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+  touch-action: pan-x pan-y;
+  outline: none;
+}
+
+.story-track::-webkit-scrollbar { display: none; }
+
+.story-card {
+  flex: 0 0 calc(100% - 34px);
+  min-width: 0;
+  scroll-snap-align: center;
+  overflow: hidden;
+  border: 2px solid #152f30;
+  border-radius: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 0 rgba(18, 43, 42, .94), 0 20px 35px rgba(0, 0, 0, .38);
+  transform: scale(.94) rotate(.3deg);
+  opacity: .76;
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+.story-card:nth-child(2) { transform: scale(.94) rotate(-.5deg); }
+.story-card:nth-child(3) { transform: scale(.94) rotate(.5deg); }
+
+.story-card.is-current {
+  transform: scale(1) rotate(0);
+  opacity: 1;
+}
+
+.cover-wrap {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-bottom: 2px solid #173638;
+  background: #d4bc86;
+}
+
+.cover-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 60%, rgba(7, 29, 30, .54));
+}
+
+.cover-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.era-tag {
+  position: absolute;
+  z-index: 1;
+  left: 13px;
+  bottom: 12px;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 239, 197, .68);
+  border-radius: 4px;
+  background: rgba(15, 54, 53, .88);
+  color: #ffedbe;
+  font: 700 10px/1.2 Georgia, serif;
+  letter-spacing: .08em;
+  backdrop-filter: blur(4px);
+}
+
+.story-copy { padding: 15px 17px 16px; }
+
+.story-index {
+  margin: 0 0 5px;
+  color: #8c543e;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.story-copy h2 {
+  margin: 0;
+  font-family: "STSong", "Songti SC", serif;
+  font-size: 23px;
+  line-height: 1.3;
+  letter-spacing: .03em;
+}
+
+.story-copy > p:not(.story-index) {
+  display: -webkit-box;
+  min-height: 42px;
+  margin: 8px 0 12px;
+  overflow: hidden;
+  color: #4d5148;
+  font-size: 11px;
+  line-height: 1.75;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.story-meta {
+  display: flex;
+  gap: 7px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(40, 61, 56, .2);
+}
+
+.story-meta span {
+  padding: 4px 7px;
+  border: 1px solid rgba(31, 75, 69, .24);
+  border-radius: 999px;
+  color: #315b51;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.lobby-controls {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  min-height: 150px;
+  padding: 8px 24px max(16px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, transparent, rgba(6, 27, 29, .88) 18%, #071d1f 53%);
+}
+
+.progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  padding: 0 2px;
+}
+
+.dots { display: flex; gap: 8px; }
+
+.dot {
+  width: 7px;
+  height: 7px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 230, 170, .8);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: width .2s ease, border-radius .2s ease, background .2s ease;
+}
+
+.dot.is-current {
+  width: 24px;
+  border-radius: 6px;
+  background: var(--ochre);
+}
+
+.count {
+  color: rgba(255, 239, 200, .75);
+  font: 700 10px/1 Georgia, serif;
+  letter-spacing: .12em;
+}
+
+.enter-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+  padding: 0 18px;
+  border: 1px solid #efcd83;
+  border-radius: 7px;
+  background: #dca84d;
+  color: #173435;
+  box-shadow: inset 0 0 0 2px rgba(255, 239, 194, .35), 0 5px 0 #583a29;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.enter-button b { font-size: 19px; }
+
+.enter-button.is-locked {
+  border-color: #72817a;
+  background: #334a48;
+  color: rgba(255, 242, 209, .66);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .07), 0 5px 0 #142625;
+}
+
+.swipe-hint {
+  margin: 12px 0 0;
+  text-align: center;
+  color: rgba(255, 241, 205, .6);
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+
+.live-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-height: 760px) {
+  .lobby-header { height: 116px; padding-top: 14px; }
+  .lobby-header h1 { font-size: 24px; }
+  .lobby-header > p:last-child { margin-top: 4px; }
+  .story-carousel { height: calc(100% - 116px - 126px); }
+  .story-track { padding-top: 8px; padding-bottom: 14px; }
+  .story-copy { padding: 11px 15px 12px; }
+  .story-copy h2 { font-size: 20px; }
+  .story-copy > p:not(.story-index) { margin: 5px 0 8px; min-height: 36px; line-height: 1.6; }
+  .story-meta { padding-top: 7px; }
+  .lobby-controls { min-height: 126px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .progress-row { min-height: 27px; }
+  .enter-button { min-height: 46px; }
+  .swipe-hint { margin-top: 8px; }
+}
+
+@media (min-width: 431px) {
+  .phone-shell { border-radius: 22px; border: 1px solid rgba(255, 234, 184, .18); }
+}
+
+@media (orientation: landscape) {
+  .phone-shell {
+    --inset: clamp(14px, 3.4vmin, 26px);
+    display: grid;
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.62fr);
+    grid-template-rows: 1fr auto;
+    width: min(100vw, 1240px);
+    height: min(100svh, 608px, 58vw);
+    border: 0;
+    border-radius: 0;
+    padding: max(var(--inset), env(safe-area-inset-top)) max(0px, env(safe-area-inset-right)) max(var(--inset), env(safe-area-inset-bottom)) max(var(--inset), env(safe-area-inset-left));
+  }
+  .lobby-backdrop { background-position: 48% 55%; }
+  .lobby-shade { background: linear-gradient(90deg, #102f2cf2 0%, #0b2927d9 28%, #0b282867 63%, #0b282891 100%); }
+  .lobby-header { grid-column: 1; grid-row: 1; height: auto; padding: 9px 12px 0 7px; align-self: center; }
+  .lobby-header h1 { max-width: 5.4em; font-size: clamp(25px, 6.4vmin, 45px); line-height: 1.2; letter-spacing: .025em; }
+  .lobby-header h1 span { display:block; }
+  .eyebrow { margin-bottom: 10px; }
+  .lobby-header > p:last-child { max-width: 16em; margin-top: 11px; font-size: clamp(11px, 2.5vmin, 15px); line-height: 1.6; }
+  .story-carousel { grid-column: 2; grid-row: 1 / 3; align-self: stretch; min-height: 0; height: auto; min-width: 0; }
+  .story-track { align-items: stretch; height: 100%; gap: 12px; padding: 5px 6% 12px; scroll-padding-inline: 6%; }
+  .story-card { display: grid; grid-template-rows: minmax(0, 1fr) auto; flex-basis: 100%; border-radius: 8px; box-shadow: 0 6px 0 #183e38a6, 0 10px 16px #071d1f40; }
+  .cover-wrap { width: 100%; aspect-ratio: auto; }
+  .cover-wrap img { object-position: 50% 42%; }
+  .era-tag { left: 10px; bottom: 8px; }
+  .story-copy { padding: 10px 15px 12px; }
+  .story-copy h2 { font-size: clamp(20px, 4.7vmin, 30px); }
+  .story-index { margin-bottom: 3px; }
+  .story-copy > p:not(.story-index) { min-height: 0; margin: 4px 0 7px; line-height: 1.5; font-size: clamp(11px, 2.3vmin, 14px); }
+  .story-meta { padding-top: 6px; }
+  .story-meta span { padding: 2px 6px; }
+  .lobby-controls { grid-column: 1; grid-row: 2; position: static; align-self: end; min-height: 0; padding: 0 13px 7px 7px; background: none; }
+  .progress-row { min-height: 32px; }
+  .dots { gap: 0; }
+  .dot, .dot.is-current { width: 26px; height: 28px; border: 0; border-radius: 0; background: none; display: grid; place-items: center; }
+  .dot::after { content: ''; width: 6px; height: 6px; border-radius: 8px; border: 1px solid #eddda9; }
+  .dot.is-current::after { width: 18px; background: #e8b661; border-color: #e8b661; }
+  .enter-button { min-height: 41px; padding-inline: 13px; border-radius: 3px; }
+  .swipe-hint { margin-top: 9px; text-align: left; }
+  .story-track:focus-visible, .dot:focus-visible, .enter-button:focus-visible { outline: 2px solid #f5ca71; outline-offset: -2px; }
+}
+@media (orientation: landscape) and (max-height: 325px) {
+  .lobby-header { padding-top: 0; }
+  .lobby-header > p:last-child, .story-index, .story-meta { display: none; }
+  .story-copy { padding: 7px 12px; }
+  .lobby-controls { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+  <main class="phone-shell" aria-labelledby="lobby-title">
+    <div class="lobby-backdrop" aria-hidden="true"></div>
+    <div class="lobby-shade" aria-hidden="true"></div>
+
+    <header class="lobby-header">
+      <p class="eyebrow">上海工业博物馆 · 百年历程</p>
+      <h1 id="lobby-title"><span>选择一段</span><span>工业故事</span></h1>
+      <p>左右滑动档案，进入不同年代的抉择现场。</p>
+    </header>
+
+    <section class="story-carousel" aria-label="故事剧本">
+      <div class="story-track" id="story-track" tabindex="0">
+        <article class="story-card is-current" data-story="yangshan" data-ready="true" aria-label="洋山：从洋山出发">
+          <div class="cover-wrap">
+            <img src="assets/lobby-d6731baeb0.jpg" alt="自动化码头控制室俯瞰集装箱码头">
+            <span class="era-tag">洋山四期 · 试生产时期</span>
+          </div>
+          <div class="story-copy">
+            <p class="story-index">故事档案 01</p>
+            <h2>从洋山出发</h2>
+            <p>跟住一只橘色水泵箱。从洋山堆场到海上接驳，给机修班带回一张签收回执。</p>
+            <div class="story-meta"><span>三幕八次决策</span><span>工业画互动</span></div>
+          </div>
+        </article>
+
+        <article class="story-card" data-story="telephone" data-ready="false" aria-label="接线台：城市正在呼叫">
+          <div class="cover-wrap">
+            <img src="assets/lobby-378d8ca3de.jpg" alt="接线员操作人工电话交换机">
+            <span class="era-tag">1926 · 上海</span>
+          </div>
+          <div class="story-copy">
+            <p class="story-index">故事档案 02</p>
+            <h2>城市正在呼叫</h2>
+            <p>线路指示灯同时亮起。作为接线员，你要决定有限的线路应该先接通谁。</p>
+            <div class="story-meta"><span>筹备中</span><span>人工接线</span></div>
+          </div>
+        </article>
+
+        <article class="story-card" data-story="television" data-ready="false" aria-label="彩电：进入家庭之前">
+          <div class="cover-wrap">
+            <img src="assets/lobby-1519d7a73f.jpg" alt="彩色电视机连接生产测试与家庭使用场景">
+            <span class="era-tag">1989 · 上海</span>
+          </div>
+          <div class="story-copy">
+            <p class="story-index">故事档案 03</p>
+            <h2>进入家庭之前</h2>
+            <p>一台彩色电视即将走下生产线。技术功能和家庭使用需求，应该先考虑哪一项？</p>
+            <div class="story-meta"><span>筹备中</span><span>家庭产品</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="lobby-controls">
+      <div class="progress-row">
+        <div class="dots" id="story-dots" aria-label="剧本页码">
+          <button class="dot is-current" type="button" aria-label="查看第 1 个故事" aria-current="true"></button>
+          <button class="dot" type="button" aria-label="查看第 2 个故事"></button>
+          <button class="dot" type="button" aria-label="查看第 3 个故事"></button>
+        </div>
+        <span class="count" id="story-count">01 / 03</span>
+      </div>
+      <a class="enter-button" id="enter-story" href="index.html">
+        <span>进入这个故事</span><b aria-hidden="true">→</b>
+      </a>
+      <p class="swipe-hint" id="swipe-hint">滑动卡片，查看其他年代</p>
+    </footer>
+
+    <p class="live-status" id="live-status" aria-live="polite"></p>
+  </main>
+  <script>function lobbyRuntime() {
+  const track = document.querySelector('#story-track');
+  const cards = Array.from(track.querySelectorAll('.story-card'));
+  const dots = Array.from(document.querySelectorAll('#story-dots .dot'));
+  const counter = document.querySelector('#story-count');
+  const enter = document.querySelector('#enter-story');
+  const hint = document.querySelector('#swipe-hint');
+  const live = document.querySelector('#live-status');
+  let active = 0;
+  let scrollRaf = 0;
+
+  function sync(index) {
+    active = Math.max(0,Math.min(cards.length-1,index));
+    cards.forEach((card,i)=>card.classList.toggle('is-current',i===active));
+    dots.forEach((dot,i)=>{
+      dot.classList.toggle('is-current',i===active);
+      if(i===active)dot.setAttribute('aria-current','true');
+      else dot.removeAttribute('aria-current');
+    });
+    counter.textContent = String(active+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+    const ready=cards[active].dataset.ready==='true';
+    enter.classList.toggle('is-locked',!ready);
+    enter.setAttribute('aria-disabled',String(!ready));
+    enter.querySelector('span').textContent = ready?'进入这个故事':'故事筹备中';
+    enter.setAttribute('href',ready?'index.html':'#');
+    hint.textContent=ready?'滑动卡片，查看其他年代':'这段工业故事正在筹备，先体验洋山篇';
+    live.textContent=cards[active].getAttribute('aria-label')+(ready?'，可进入试玩':'，暂未开放');
+  }
+  function moveTo(index,smooth=true) {
+    const card=cards[Math.max(0,Math.min(cards.length-1,index))];
+    const x=card.offsetLeft-track.offsetLeft-(track.clientWidth-card.clientWidth)/2;
+    track.scrollTo({left:Math.max(0,x),behavior:smooth?'smooth':'instant'});
+    sync(index);
+  }
+  dots.forEach((dot,i)=>dot.addEventListener('click',()=>moveTo(i)));
+  cards.forEach((card,i)=>card.addEventListener('click',()=>moveTo(i)));
+  track.addEventListener('scroll',()=>{
+    if(scrollRaf)cancelAnimationFrame(scrollRaf);
+    scrollRaf=requestAnimationFrame(()=>{
+      scrollRaf=0;
+      const center=track.getBoundingClientRect().left+track.clientWidth/2;
+      let min=Infinity,index=active;
+      cards.forEach((card,i)=>{
+        const rect=card.getBoundingClientRect();
+        const distance=Math.abs(rect.left+rect.width/2-center);
+        if(distance<min){min=distance;index=i;}
+      });
+      sync(index);
+    });
+  },{passive:true});
+  track.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();moveTo(active+1)}
+    if(e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();moveTo(active-1)}
+  });
+  enter.addEventListener('click',e=>{
+    if(cards[active].dataset.ready==='true')return;
+    e.preventDefault();e.stopImmediatePropagation();
+    live.textContent='此剧本尚未开放，请选择洋山故事。';
+  },true);
+  window.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && window.parent!==window) parent.postMessage({yangshan:'exitFocus'},'*');
+  });
+  sync(0);
+}
+
+
+lobbyRuntime();</script>
+<script>
+if (window.parent !== window) parent.postMessage({museumViewReady:'lobby'}, '*');
+document.querySelector('#enter-story').addEventListener('click',function(e){if(window.parent!==window && this.getAttribute('aria-disabled')==='false'){e.preventDefault();parent.postMessage({museumView:'play'},'*');}});</script></body>
+</html>

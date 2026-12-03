@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>馆内展签 · 从洋山出发</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--ink:#153b36;--muted:#4d625a;--paper:#f3eddf;--card:#fffcf4;--rust:#9e432d;--line:#9aab9b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:36px 24px 60px}
+a{color:var(--ink);text-underline-offset:.23em}
+header .home{font-size:14px} h1,h2,p{margin:0}
+h1{font-family:"Songti SC",SimSun,serif;font-size:clamp(34px,5vw,56px);line-height:1.2;letter-spacing:.03em;margin:20px 0 10px}
+header p{color:var(--muted);max-width:75ch}
+form{margin:22px 0 24px;padding:18px 20px;background:#e7e6d6;border-left:4px solid var(--rust)}
+form label{display:block;font-weight:700;margin-bottom:6px}.field{display:flex;gap:8px;flex-wrap:wrap}
+input,button{font:inherit}input{min-width:220px;flex:1;padding:7px 11px;border:1px solid #718177;background:#fffcf4;color:var(--ink)}
+button{border:1px solid var(--ink);padding:8px 14px;background:var(--ink);color:#fff;cursor:pointer;border-radius:2px}
+button.secondary{background:transparent;color:var(--ink)}button:disabled{opacity:.5;cursor:default}
+#status{font-size:13px;margin-top:7px;color:var(--muted)}#status.error{color:#93331b}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+article{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--ink);padding:22px}
+article:nth-child(2){border-top-color:var(--rust)}article:nth-child(3){border-top-color:#af8437}
+.mark{font-size:13px;color:var(--muted);letter-spacing:.08em}.mark b{color:var(--rust);font-family:ui-monospace,monospace;letter-spacing:.06em;margin-right:10px}
+h2{font-family:"Songti SC",SimSun,serif;line-height:1.28;font-size:29px}.ask{font-size:15px;font-weight:600;min-height:50px}
+.code{display:grid;place-items:center;align-self:center;aspect-ratio:1;width:min(66%,175px);margin:3px auto;background:#fff}
+.code.blank{background:transparent;outline:1px dashed #a8b0a1;color:#6a766d;font-size:13px;text-align:center;padding:16px}
+.code svg{display:block;width:100%;height:auto}.reward{font-size:14px;color:var(--ink);padding-top:10px;border-top:1px solid #c4cabb;width:100%}
+.foot{color:var(--muted);font-size:12px}.test{font-size:13px;margin-top:auto}.links{font-size:13px;color:var(--muted);margin-top:14px}
+@media(max-width:760px){main{padding:18px 15px 35px}section{grid-template-columns:1fr}article{display:grid;grid-template-columns:1fr 105px;gap:7px 12px}.mark,h2,.ask{grid-column:1}.ask{min-height:0}.code{grid-column:2;grid-row:1/5;width:105px}.reward,.foot,.test{grid-column:1/-1}h2{font-size:24px}}
+@page{size:A4 portrait;margin:12mm}
+@media print{body{background:white;color:#162c26}main{max-width:none;margin:0;padding:0}header,form,.links,.test{display:none}section{display:block}article{display:grid;grid-template-columns:1fr 50mm;grid-template-rows:auto auto auto auto auto;gap:1.2mm 5mm;min-height:78mm;padding:7mm;margin:0 0 5mm;break-inside:avoid;border:1px solid #727c71;border-left:2mm solid #173c36}.mark,h2,.ask,.foot,.reward{grid-column:1}.mark{font-size:9pt}.ask{font-size:12pt;min-height:0}.foot,.reward{font-size:9pt}.code{grid-column:2;grid-row:1/6;width:48mm;margin:auto}.reward{padding-top:1mm}h2{font-size:21pt}.code.blank{width:48mm}.unready section{display:none}.unready:after{content:"请先填写手机可访问的游戏入口地址并生成展签。"}}
+</style>
+<script defer src="voyage-story.js"></script>
+<script defer src="voyage-engine.js"></script>
+<script defer src="voyage-live.js"></script>
+<script defer src="策划/vendor/qrcode-1.4.4.js"></script>
+</head>
+<body class="unready"><main>
+<header><a href="index.html" class="home">← 返回游戏</a><h1>馆内展签打样</h1>
+<p>三处候选点位对应三次可选的观察。场馆确定展品后，可将展签放在相应模型或图板旁。</p></header>
+<form id="form"><label for="base">手机可以打开的游戏入口地址</label><div class="field">
+<input id="base" type="url" inputmode="url" placeholder="粘贴部署后的游戏 index.html 地址" required autocomplete="url">
+<button type="submit">生成三张展签</button><button id="print" type="button" class="secondary" disabled>打印展签</button></div>
+<p id="status" aria-live="polite"></p></form>
+<section id="cards" aria-label="三处候选展品点位"></section>
+<p class="links">课堂演示可以直接点开各卡的本机入口。手机扫码需能访问所填地址；游戏网址在本机生成二维码。每张打印展签均保留四周留白。</p>
+</main>
+<script>
+'use strict';
+window.addEventListener('DOMContentLoaded', async () => {
+  await VoyageLive.ready;
+  const questions = {
+    crane:'看一眼横臂。箱子从岸边跨过船舷，靠的是哪一段设备？',
+    agv:'找一找低矮的载箱平台。箱子从堆场横向移动到岸桥，由谁接力？',
+    route:'沿线找一个两段航线相接的港点。箱子随大船到港后，还要走哪一程？'
+  };
+  const story = VoyageLive.get();
+  const statNames = {progress:'装卸进度',stability:'系统稳定',team:'班组状态',service:'船期服务'};
+  const input=document.querySelector('#base'), form=document.querySelector('#form'), status=document.querySelector('#status');
+  const print=document.querySelector('#print'), cards=document.querySelector('#cards');
+  function text(tag, cls, content) {
+    const node=document.createElement(tag);
+    node.className=cls;node.textContent=content;return node;
+  }
+  function makeURL(base,id) {
+    const u=new URL(base);
+    u.hash='';u.searchParams.delete('exhibit');u.searchParams.set('exhibit',id);
+    return u.href;
+  }
+  function isLoopback(host) {
+    return /^(?:localhost(?:\.)?|.+\.localhost|127(?:\.\d+){3}|0\.0\.0\.0|\[::1\])$/i.test(host);
+  }
+  function qrSvg(url) {
+    const qr=qrcode(0,'M');
+    qr.addData(url,'Byte');qr.make();
+    const count=qr.getModuleCount(), ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg');
+    svg.setAttribute('viewBox','0 0 '+(count+8)+' '+(count+8));svg.setAttribute('aria-label','游戏点位二维码');
+    svg.setAttribute('role','img');svg.setAttribute('shape-rendering','crispEdges');
+    const white=document.createElementNS(ns,'rect');white.setAttribute('width','100%');white.setAttribute('height','100%');white.setAttribute('fill','#fff');svg.append(white);
+    const modules=[];
+    for(let y=0;y<count;y++)for(let x=0;x<count;x++)if(qr.isDark(y,x))modules.push('M'+(x+4)+' '+(y+4)+'h1v1h-1z');
+    const black=document.createElementNS(ns,'path');black.setAttribute('fill','#000');black.setAttribute('d',modules.join(''));svg.append(black);return svg;
+  }
+  const currentEntry=new URL('index.html',location.href);
+  const slots=[];
+  for(const [i,point] of story.exhibits.entries()){
+    const id=point.id, grant=point, card=document.createElement('article');
+    const mark=text('p','mark','从洋山出发 · 候选展品');
+    mark.prepend(text('b','','0'+(i+1)));
+    const code=text('div','code blank','生成后显示二维码');
+    const test=text('a','test','本机打开此点位 →');
+    test.href=makeURL(currentEntry,id);
+    card.append(mark,text('h2','',point.title),text('p','ask',questions[id] || point.knowledge),code,
+      text('p','reward','扫码取得一次支援。'+statNames[grant.stat]+'首次扣分可减免最多 '+grant.max+' 分。'),
+      text('p','foot','同一浏览器继续当前班次。线上也可以体验全部剧情。'),test);
+    cards.append(card);slots.push({id,code});
+  }
+  function reset(message) {
+    for(const {code} of slots){code.classList.add('blank');code.textContent='生成后显示二维码';}
+    document.body.classList.add('unready');print.disabled=true;status.classList.remove('error');status.textContent=message;
+  }
+  function generate(){
+    reset('');
+    try {
+      const u=new URL(input.value.trim());
+      if(!['http:','https:'].includes(u.protocol)||u.username||u.password||isLoopback(u.hostname))throw new Error('请填写手机可访问的 HTTP 或 HTTPS 游戏地址。局域网演示请填电脑的局域网地址。');
+      const drawings=slots.map(({id})=>qrSvg(makeURL(u,id)));
+      slots.forEach(({code},i)=>{code.classList.remove('blank');code.replaceChildren(drawings[i]);});
+      document.body.classList.remove('unready');print.disabled=false;
+      status.textContent='展签已生成。请先用手机试扫一张，再打印。';
+    }catch(error){
+      status.classList.add('error');status.textContent=error instanceof Error && !error.message.includes('Invalid URL') ? error.message : '请检查游戏地址或改用更短的地址后再生成。';
+    }
+  }
+  form.addEventListener('submit',e=>{e.preventDefault();generate();});
+  input.addEventListener('input',()=>reset('地址已改动。生成展签后即可打印。'));
+  print.addEventListener('click',()=>window.print());
+  if(['http:','https:'].includes(currentEntry.protocol)&&!isLoopback(currentEntry.hostname)){
+    input.value=currentEntry.href;generate();
+  } else reset('本机可以直接试点三处展品。生成给手机扫描的展签前，请填写它能访问的地址。');
+});
+</script></body></html>
