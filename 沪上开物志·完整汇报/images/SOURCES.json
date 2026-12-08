@@ -1,0 +1,59 @@
+{
+  "verified_on": "2026-12-08",
+  "S1": {
+    "publisher": "上港集团尚东分公司",
+    "article": "https://shangdong.portshanghai.com.cn/gsjjOurCompany/738.jhtml",
+    "image": "https://shangdong.portshanghai.com.cn/u/cms/www/202006/181009086sa9.jpg",
+    "local": "03-yangshan-real-port.jpg",
+    "note": "原图含 SIPG 水印，保留；版面仅作比例裁切"
+  },
+  "S3": {
+    "publisher": "上港集团尚东分公司",
+    "article": "https://shangdong.portshanghai.com.cn/xwtg/5111.jhtml",
+    "image": "https://shangdong.portshanghai.com.cn/u/cms/www/202605/29092451jzhy.jpg",
+    "local": "03-yangshan-ship-operation.jpg"
+  },
+  "screenshots": {
+    "date": "2026-12-08",
+    "method": "Playwright, visible isolated Chrome, actual local game UI, viewport 1600x900",
+    "loading": "装货小游戏/index.html",
+    "voyage": "航行体感游戏/index.html",
+    "note": "两个独立原型；没有修改游戏代码或在截图中合成界面。"
+  },
+  "existing_art": {
+    "01-cover-art.png": "原 presentation.html 封面内嵌 PNG",
+    "01-cover-crane.png": "原 presentation.html 岸桥抠图",
+    "05-journey-art.png": "原 presentation.html 用户旅程图八格插画"
+  },
+  "navigation_icons": {
+    "files": [
+      "icons/flow-arrow.svg",
+      "icons/external-link.svg",
+      "icons/return-route.svg",
+      "icons/two-way.svg",
+      "icons/page-previous.svg",
+      "icons/page-next.svg"
+    ],
+    "origin": "本项目专门绘制的 SVG 矢量图标；沿用深绿、赭红与纸色色板。",
+    "usage": "流程与链接图标以小型 SVG mask 内嵌，保证直接打开 HTML 也可显示；翻页按钮引用独立 SVG 文件。"
+  },
+  "additional_references": {
+    "S4": {
+      "publisher": "上海市人民政府",
+      "article": "https://www.shanghai.gov.cn/nw9822/20200906/0001-9822_185612.html",
+      "date": "2006-12-07",
+      "supports": "2005年洋山深水港一期码头开港"
+    },
+    "S5": {
+      "publisher": "上海市人民政府",
+      "article": "https://www.shanghai.gov.cn/202115zfwj/20210805/2525c0627ad24c36a5195c0dae5dc4d4.html",
+      "date": "2021-06-23",
+      "supports": "区域产业腹地与国际航运枢纽的关系；未引用规划目标作为已实现成果"
+    },
+    "S6": {
+      "publisher": "中集宜客通",
+      "article": "https://cn.cimc-equilink.com/media/faq.html",
+      "supports": "集装箱分类与冷藏功能；适配倍率仍为游戏设定"
+    }
+  }
+}

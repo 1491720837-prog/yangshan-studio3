@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 430" fill="none">
+  <title>身份未知的集装箱</title>
+  <ellipse cx="268" cy="391" rx="184" ry="17" fill="#102d28" opacity=".24"/>
+  <g stroke="#213e34" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m168 309-9 51m135-39 14 48M126 242q-53-8-61-62m344 57q54 12 41 54" stroke="#273d36" stroke-width="19"/>
+    <path d="m145 354 29 4 7 28-73-5q-2-20 37-27Zm149 7 29-6q35 17 34 33l-73 5Z" fill="#2a4038" stroke="#1c302b"/>
+    <path d="M58 185q-28-10-25-29 2-14 17-14-13-27 2-33 14-4 24 24 4-17 16-12 15 7 6 30-3 26-40 34Zm383 100q24-10 32 7 21-1 19 16-2 11-18 16-6 21-27 13-22-7-20-23-5-20 14-29Z" fill="#34483f" stroke="#1c302b"/>
+    <path d="M123 129 204 77l207 27-79 56Z" fill="#405148" stroke="#1c302b"/>
+    <path d="m332 160 79-56v174l-79 57Z" fill="#243a32" stroke="#1c302b"/>
+    <path d="m123 129 209 31v175l-209-29Z" fill="#30463b" stroke="#1c302b"/>
+    <path d="m131 137 195 29m13 0 63-46m-271 178 194 29" stroke="#6f7b5d" stroke-width="3"/>
+    <path d="m159 190 22-3m70 12 20 8" stroke="#c3b888" stroke-width="5"/>
+    <ellipse cx="175" cy="211" rx="6" ry="9" fill="#e8d69f" stroke="none"/>
+    <ellipse cx="258" cy="221" rx="6" ry="9" fill="#e8d69f" stroke="none"/>
+    <path d="M209 244c0-23 43-23 43 0 0 15-22 13-22 27" stroke="#f2dfae" stroke-width="11"/>
+    <circle cx="230" cy="291" r="6" fill="#f2dfae" stroke="none"/>
+    <path d="m42 152 14 13m16-27 9 15m367 151 11 13m4-20 10 14" stroke="#69745c" stroke-width="3"/>
+  </g>
+</svg>

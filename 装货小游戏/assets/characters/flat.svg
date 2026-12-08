@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 430" fill="none">
+  <title>框架箱 · 重装运输</title>
+  <ellipse cx="268" cy="391" rx="184" ry="17" fill="#102d28" opacity=".24"/>
+  <g stroke="#213e34" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m162 307-9 53m139-40 13 49" stroke-width="19"/>
+    <path d="m143 354 31 4 7 28-73-5q-2-20 35-27Z" fill="#4c6150"/>
+    <path d="m294 361 29-6q35 17 34 33l-73 5Z" fill="#4c6150"/>
+    <path d="m113 375 62 5m117 7 58-5" stroke="#c6b981" stroke-width="3"/>
+    <circle cx="157" cy="344" r="10" fill="#b5b48e"/>
+    <circle cx="303" cy="349" r="10" fill="#b5b48e"/>
+    <path d="M122 240Q72 234 64 174m353 59q52 14 35 58" stroke-width="19"/>
+    <circle cx="80" cy="221" r="11" fill="#9f9f77"/>
+    <circle cx="448" cy="262" r="11" fill="#9f9f77"/>
+    <path d="M57 185q-28-10-25-29 2-14 17-14-13-27 2-33 14-4 24 24 4-17 16-12 15 7 6 30-3 26-40 34Z" fill="#f2dfae"/>
+    <path d="m51 145 15 15m5-25 10 17m-35 9 11 8" stroke-width="3"/>
+    <path d="M441 285q24-10 32 7 21-1 19 16-2 11-18 16-6 21-27 13-22-7-20-23-5-20 14-29Z" fill="#f2dfae"/>
+    <path d="m445 303 14 15m1-21 14 14m-35 4 10 10" stroke-width="3"/>
+    <path d="m110 280 88-64 225 30-89 65Z" fill="#c49a54"/>
+    <path d="m110 280 224 31v35l-224-31Zm224 31 89-65v35l-89 65Z" fill="#a97238"/>
+    <path d="m113 127 24 4v178l-24-3Zm199 28 24 3v178l-24-3Zm88-64 24 3v178l-24-3Zm-200-28 24 3v178l-24-3Z" fill="#a64d35"/>
+    <path d="m113 127 87-64 224 31-88 64Z" fill="none" stroke="#a64d35" stroke-width="13"/>
+    <path d="m118 131 1 165m199-134 1 165m88-225 1 155m-202-184v55" stroke="#d79a5d" stroke-width="3"/>
+    <path d="m142 283 40-83 26 4-28 85m105 12 25-89 27 4-27 88" fill="#6f8872" stroke-width="5"/>
+    <path d="m174 185 24-15 107 16-24 15Z" fill="#b9bea0"/>
+    <path d="m174 185 107 16v80l-107-15Z" fill="#8b9d82"/>
+    <path d="m281 201 24-15v80l-24 15Z" fill="#536f5c"/>
+    <path d="m202 165 13-17 67 9-12 18Z" fill="#e1c98d" stroke-width="4"/>
+    <path d="m192 173 83 12m-83 74 83 12" stroke="#cdd0aa" stroke-width="3"/>
+    <path d="m110 280 224 31v35l-224-31Zm224 31 89-65v35l-89 65Z" fill="#a64d35"/>
+    <path d="m119 288 202 28m21 3 73-53" stroke="#dfab6b" stroke-width="3"/>
+    <path d="m129 304 16 2m21 3 16 2m21 3 16 2m21 3 16 2m21 3 16 2m21 3 7 1" stroke="#e4b875" stroke-width="8"/>
+    <path d="m113 127 17 2m183 26 20 3m69-63 18 2m-217-30 17 2m-107 240 17 2m184 24 18 3m69-68 18 2" stroke="#e2c48c" stroke-width="8"/>
+    <path d="m191 213 24 7m28 0 25-2" stroke-width="6"/>
+    <ellipse cx="207" cy="236" rx="7" ry="11" fill="#213e34" stroke="none"/>
+    <ellipse cx="257" cy="242" rx="7" ry="11" fill="#213e34" stroke="none"/>
+    <path d="m217 261 26 3" stroke-width="6"/>
+    <path d="M437 276q21-20 27-4" stroke="#f2dfae" stroke-width="5"/>
+  </g>
+</svg>

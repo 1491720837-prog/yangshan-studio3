@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 125 68" fill="none">
+  <style>
+    .load{animation:lower 1.45s ease-in-out both}.cable{transform-origin:0 9px;animation:pay 1.45s ease-in-out both}
+    @keyframes lower{from,to{transform:translateY(0)}90%,100%{transform:translateY(19px)}}
+    @keyframes pay{from{transform:scaleY(1)}90%,100%{transform:scaleY(2.58)}}
+    @media(prefers-reduced-motion:reduce){.load,.cable{animation:none}}
+  </style>
+  <g stroke="#f0dba9" stroke-linejoin="round">
+    <path d="M12 54V7h85v5H19v42M18 25l19-13h12L18 34M6 57h113M10 61h106" stroke-width="2"/>
+    <path d="M67 12v9m16-9v9" class="cable" stroke-width="1.5"/>
+    <g class="load"><path d="M60 22l7-3h16l7 3" stroke-width="1.5"/><path d="M57 23h36v13H57z" fill="#bc7149" stroke-width="2"/><path d="M61 25v8m5-8v8m5-8v8m5-8v8m5-8v8m5-8v8" stroke-width="1"/></g>
+    <path d="M97 54V41h13v13m-10-11v9m4-9v9" stroke-width="1.5"/>
+  </g>
+</svg>

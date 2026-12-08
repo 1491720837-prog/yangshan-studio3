@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 430" fill="none">
+  <title>罐式箱 · 液料专精</title>
+  <ellipse cx="268" cy="391" rx="184" ry="17" fill="#102d28" opacity=".24"/>
+  <g stroke="#213e34" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m162 307-9 53m139-40 13 49" stroke-width="19"/>
+    <path d="m143 354 31 4 7 28-73-5q-2-20 35-27Z" fill="#4c6150"/>
+    <path d="m294 361 29-6q35 17 34 33l-73 5Z" fill="#4c6150"/>
+    <path d="m113 375 62 5m117 7 58-5" stroke="#c6b981" stroke-width="3"/>
+    <circle cx="157" cy="344" r="10" fill="#b5b48e"/>
+    <circle cx="303" cy="349" r="10" fill="#b5b48e"/>
+    <path d="M125 246Q72 234 64 174m353 59q52 14 35 58" stroke-width="19"/>
+    <circle cx="80" cy="221" r="11" fill="#9f9f77"/>
+    <circle cx="448" cy="262" r="11" fill="#9f9f77"/>
+    <path d="M57 185q-28-10-25-29 2-14 17-14-13-27 2-33 14-4 24 24 4-17 16-12 15 7 6 30-3 26-40 34Z" fill="#f2dfae"/>
+    <path d="m51 145 15 15m5-25 10 17m-35 9 11 8" stroke-width="3"/>
+    <path d="M441 285q24-10 32 7 21-1 19 16-2 11-18 16-6 21-27 13-22-7-20-23-5-20 14-29Z" fill="#f2dfae"/>
+    <path d="m445 303 14 15m1-21 14 14m-35 4 10 10" stroke-width="3"/>
+    <path d="M109 127 198 64l225 29-88 64Z" fill="none" stroke="#708977" stroke-width="15"/>
+    <path d="m109 127 225 30v184l-225-30Zm225 30 89-64v184l-89 64M198 64v183" stroke="#436354" stroke-width="15"/>
+    <path d="m144 151 73-51q18-12 45-9l111 15q48 17 34 88l-66 76-166 18Z" fill="#a8b49b"/>
+    <path d="m199 136 177-19m-24 137 43-62" stroke="#dbe0b7" stroke-width="6"/>
+    <ellipse cx="231" cy="224" rx="110" ry="84" transform="rotate(9 231 224)" fill="#c5cbb0"/>
+    <ellipse cx="230" cy="224" rx="96" ry="70" transform="rotate(9 230 224)" stroke="#82987d" stroke-width="3"/>
+    <path d="M300 111q56 48 29 137m20-131q44 42 20 89" stroke="#6d8973" stroke-width="8"/>
+    <path d="m266 100-1-22 37 5v23" fill="#6a8b74" stroke-width="4"/>
+    <ellipse cx="284" cy="78" rx="26" ry="9" transform="rotate(8 284 78)" fill="#d9d9b2" stroke-width="4"/>
+    <path d="m277 66 14 2m-7-7-1 12" stroke="#6e7b5c" stroke-width="3"/>
+    <path d="m109 127 225 30v184l-225-30Zm225 30 89-64v184l-89 64m-225-30 89-64 225 30" stroke="#436354" stroke-width="12"/>
+    <path d="m117 137 1 164m225-136v162m-14 4-207-28m287-34-60 43" stroke="#a9bb92" stroke-width="3"/>
+    <path d="m109 128 21 3m-21 176 21 3m190-154 17 2m-17 178 17 2m83-240-12 8m12 164-12 8" stroke="#d4c99a" stroke-width="7"/>
+    <path d="m164 188 30-4m55 8 28 12" stroke-width="7"/>
+    <ellipse cx="183" cy="220" rx="9" ry="15" fill="#213e34" stroke="none"/>
+    <ellipse cx="258" cy="228" rx="9" ry="15" fill="#213e34" stroke="none"/>
+    <circle cx="186" cy="214" r="3" fill="#fff0c4" stroke="none"/>
+    <circle cx="261" cy="222" r="3" fill="#fff0c4" stroke="none"/>
+    <path d="M194 263q27 20 55 5" stroke-width="7"/>
+    <path d="m152 244 15 2m107 10 15 2" stroke="#9b8957" stroke-width="3"/>
+  </g>
+</svg>

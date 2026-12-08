@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#163c33">
+  <title>沪上开物志 · 洋山集装箱航行记</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game" aria-label="洋山集装箱航行记">
+    <section id="story-screen" class="screen story-screen">
+      <header class="masthead"><span>沪上开物志 <i>／</i> 洋山港</span><span class="edition">第一航次 · YANGSHAN 001</span><button id="skip-story" class="text-button">跳过剧情 →</button></header>
+      <div class="story-title"><p class="eyebrow">一只集装箱的初次远行</p><h1>洋山集装箱<br>航行记<span>THE FIRST SHIPMENT</span></h1><p class="chapter">第一幕 <b>我在洋山港醒来</b></p></div>
+      <div class="story-character"><div id="story-bubble" class="speech-bubble" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/characters/unknown.svg" alt="身份未知的集装箱，箱体上有一个问号"></div>
+      <div class="dialogue paper"><span class="speaker">我 · 身份未知</span><p id="story-text" aria-busy="true"></p><div class="dialogue-bottom"><span id="story-page" class="serial"></span><span id="story-cue" class="story-cue">听听我的故事……</span><button id="story-next" class="primary-button">继续 →</button></div></div>
+      <span class="scene-caption">上海 · 洋山深水港　/　我的故事从这里开始</span>
+    </section>
+
+    <section id="draw-screen" class="screen draw-screen" data-phase="idle" hidden>
+      <header class="masthead"><span>沪上开物志 <i>／</i> 身份识别处</span><span class="edition">第二幕 · 认识我自己</span><button class="text-button" id="back-story">返回故事</button></header>
+      <div class="identity-machine">
+        <div class="machine-heading"><span class="machine-symbol" aria-hidden="true">▥</span><div><p class="eyebrow">CONTAINER IDENTIFICATION</p><h2>集装箱身份识别系统</h2></div><span class="instrument-number">YS<br>001</span></div>
+        <div class="reel-housing"><div class="scanner-rail" aria-hidden="true"><i></i><i></i><i></i><span>YS / SCAN</span></div><div id="reel-window" class="reel-window"><img id="unknown-container" class="unknown-container" src="assets/characters/unknown.svg" alt="等待识别的未知集装箱"><div id="reel-strip" class="reel-strip" aria-hidden="true" hidden></div><div class="scan-grid" aria-hidden="true"></div><div class="scan-line" aria-hidden="true"></div><span class="scanner-corner corner-tl" aria-hidden="true"></span><span class="scanner-corner corner-br" aria-hidden="true"></span><span class="scan-readout" aria-hidden="true">IDENTITY / ENCRYPTED<br>YS—????—001</span></div><div class="scanner-base" aria-hidden="true"><span>● IDENTITY LOCK</span><span>▰ ▰ ▰ ▰ ▰</span></div></div>
+        <div id="draw-idle" class="draw-idle"><p id="draw-status" role="status">下一次远行，从认识自己开始。</p><button id="draw-button" class="primary-button">启动身份识别 <span>→</span></button></div>
+      </div>
+      <div id="identity-info" class="identity-info" hidden>
+        <div class="identity-certification"><span>✓</span> 运输身份已认证 <small>IDENTITY CONFIRMED</small></div>
+        <div class="reveal-stage"><div class="identity-halo" aria-hidden="true"></div><div class="mechanical-particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button id="identity-character" class="identity-character" type="button" aria-haspopup="dialog" aria-controls="skill-modal"><img id="identity-character-image" alt=""></button><span id="skill-hint" class="skill-hint">点击我，解锁运输技能 <b>↗</b></span></div>
+        <div class="identity-copy"><div class="identity-nameplate"><h2 id="identity-name"></h2><span id="identity-rarity" class="identity-rarity"></span></div><p id="identity-description"></p></div>
+        <button id="go-warehouse" class="primary-button" hidden>开启装箱挑战 <span>→</span></button>
+      </div>
+      <p class="draw-footnote">洋山港 · 第 001 号身份档案 <span>YOUR FIRST SHIPMENT</span></p>
+    </section>
+
+    <section id="warehouse-screen" class="screen warehouse-screen" hidden>
+      <header class="warehouse-header"><div><p class="eyebrow">YANGSHAN PORT · CARGO SORTING</p><h2>洋山理货仓库 <span>第一次装箱任务</span></h2></div><div class="header-actions"><button id="warehouse-skill-button" class="small-button" aria-haspopup="dialog" aria-controls="skill-modal">技能档案</button><button id="reroll-button" class="small-button">返回识别</button></div></header>
+      <aside class="manifest-panel left-panel">
+        <div class="panel-label">本航次运输身份 <span id="container-rarity"></span></div>
+        <img id="container-image" class="container-image" alt="">
+        <h3 id="container-name"></h3><p id="container-ability" class="ability"></p>
+        <div class="recommendation"><p class="eyebrow">优先装载 · 高适配</p><div id="recommendations"></div></div>
+        <div id="tank-lock" class="tank-lock" hidden></div>
+        <div class="operation-note"><b>三件同款，归入一格</b><p>拖到其他货格的空位<br>或「点货物 → 点空位」</p><span>绿 · 高适配　米 · 普通<br>橙 · 折价　红 · 退回</span></div>
+      </aside>
+      <div id="board" class="board" role="group" aria-label="九格货架，每格三个货位"></div>
+      <div id="effects" class="effects" aria-hidden="true"></div>
+      <aside class="manifest-panel right-panel">
+        <div class="time-panel"><span>离货轮出发还有</span><div><strong id="time-value">45</strong><small>秒</small></div><div class="time-track"><i id="time-bar"></i></div></div>
+        <div class="value-panel"><span>当前出港货值 <small>航运币</small></span><strong id="value-number">0</strong><p>采购成本 <b id="cost-number">0</b></p></div>
+        <div class="capacity-panel"><div><span>装箱进度</span><b><span id="batch-number">0</span> / 10 <small>批</small></b></div><div id="capacity-pips" class="capacity-pips"></div></div>
+        <div class="cargo-list-heading">已装载货物 <span>批次</span></div><ul id="loaded-list" class="loaded-list"><li class="empty-list">等待第一批货物入箱</li></ul>
+        <div class="return-area"><span>退回货场 <b id="returned-number">0 件</b></span><p id="return-message">不适配货物将自动退回</p></div>
+      </aside>
+      <footer class="warehouse-footer"><span><b>装箱作业单 001</b>　将三件相同货物整理到同一货格</span><span id="warehouse-status" role="status">理货员已就位，等待开始</span></footer>
+      <div id="tutorial" class="modal-backdrop"><div class="briefing paper" role="dialog" aria-modal="true" aria-labelledby="briefing-title"><p class="eyebrow">装箱作业须知 · 001</p><h2 id="briefing-title">货轮即将出发！</h2><p>我需要在 <b>45 秒</b> 内找到适合自己的货物。</p><div class="tutorial-diagram" aria-hidden="true"><span>① 选中货物</span><i>→</i><span>② 移入空位</span><i>→</i><span>③ 同格三件归组</span></div><p>将三个相同的货物移动到同一个货格，就可以完成一次装箱。<br>越适合我的货物，价值就越高！</p><p class="briefing-note">装满 10 批即封箱 · 禁装货物自动退回 · 消除后即时补货</p><button id="start-game" class="primary-button">开始理货 <span>45s →</span></button></div></div>
+    </section>
+
+    <section id="result-screen" class="screen result-screen" hidden>
+      <header class="masthead"><span>沪上开物志 <i>／</i> 洋山港</span><span class="edition">第一航次 · 货运档案</span></header>
+      <article class="shipment paper"><div class="shipment-heading"><div><p class="eyebrow">YANGSHAN PORT · SHIPPING MANIFEST</p><h2>洋山港出港货运清单</h2></div><div class="manifest-seal">初次<br>装箱</div></div>
+        <div class="shipment-meta"><span>箱型 <b id="result-container"></b></span><span>作业单 <b>YS — 001</b></span><span id="result-reason"></span></div>
+        <div class="shipment-summary"><div><strong id="result-batches"></strong><span>成功装载 / 批</span></div><div><strong id="result-groups"></strong><span>消除总组数</span></div><div><strong id="result-returned"></strong><span>退回货物 / 件</span></div></div>
+        <div class="manifest-table-wrap"><table class="manifest-table"><thead><tr><th>装载货物</th><th>批数</th><th>适配倍率</th><th>出港货值</th><th>采购成本</th></tr></thead><tbody id="result-cargo"></tbody></table></div>
+        <div class="shipment-totals"><span>初始出港货值 <strong id="result-value"></strong><small>航运币</small></span><span>总采购成本 <b id="result-cost"></b><small>航运币</small></span></div>
+        <p id="result-narrative" class="result-narrative"></p>
+        <div class="result-actions"><button id="retry-button" class="secondary-button">重新挑战</button><button id="seal-button" class="primary-button">封箱完成，准备出发 →</button></div>
+      </article>
+    </section>
+
+    <section id="sealed-screen" class="screen story-screen" hidden><header class="masthead"><span>沪上开物志 <i>／</i> 洋山港</span><span class="edition">第一航次 · 装箱完成</span></header><div class="sealed-paper paper"><p class="eyebrow">READY FOR DEPARTURE</p><div class="departure-stamp">装箱完成</div><h2>下一站，世界。</h2><p>箱门终于合上了！<br>我的第一批货物已经准备就绪。</p><p>接下来，就等岸桥把我送上远航的货轮了。</p><p id="sealed-summary"></p><button id="new-journey" class="primary-button">再开启一次装箱旅程 →</button></div><img class="sealed-character" src="assets/character.svg" alt="完成任务的集装箱"></section>
+    <div id="skill-modal" class="modal-backdrop" hidden><article class="skill-dossier paper" role="dialog" aria-modal="true" aria-labelledby="skill-title"><header class="skill-header"><div><p class="eyebrow">YANGSHAN PORT / ABILITY ARCHIVE</p><p id="skill-container-name" class="skill-container-name"></p><h2 id="skill-title"></h2></div><span class="skill-seal" aria-hidden="true">运输<br>许可</span><button id="close-skill" class="secondary-button">收好档案 ×</button></header><div id="skill-content" class="skill-content"></div><footer class="skill-footer"><span>YS—001 / 专属运输档案</span><span id="skill-footer-note">三件同款成一批 · 找到适合我的货物</span></footer></article></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="announcement" class="sr-only" aria-live="polite"></div>
+  </main>
+  <div class="orientation-note">横屏体验更佳 · 请旋转手机</div>
+  <script src="game-config.js"></script>
+  <script src="game-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

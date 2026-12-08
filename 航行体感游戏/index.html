@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#133c38">
+  <title>洋山集装箱航行记 · 沪上开物志</title>
+  <link rel="stylesheet" href="voyage.css">
+  <script src="balance.js" defer></script><script src="engine.js" defer></script>
+  <script src="sensors.js" defer></script><script src="renderer.js" defer></script>
+  <script src="voyage.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>沪上开物志</b><span class="brand-section">洋山港展区</span></div>
+      <nav aria-label="航次工具"><button type="button" data-action="manifest" id="manifest-open"><span data-icon="box"></span>装箱单</button><button type="button" data-action="guide"><span data-icon="book"></span>航行手册</button></nav>
+    </div>
+  </header>
+  <main id="app" tabindex="-1"><noscript>请启用 JavaScript 进入洋山航线。</noscript></main>
+  <dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-title"><h2 id="sheet-title">航行手册</h2><button type="button" data-action="close" aria-label="关闭">×</button></div><div id="sheet-body"></div></dialog>
+  <div class="sr-only" aria-live="polite" id="sr-status"></div>
+</body>
+</html>
