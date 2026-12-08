@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>航行数值配表 · 导出游戏配置</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efe6d1;color:#203c34;font-family:"Microsoft YaHei","PingFang SC",sans-serif}main{max-width:760px;margin:clamp(20px,8vh,90px) auto;padding:clamp(20px,5vw,48px);background:#fcf6e9;border:1px solid #beaf93;border-top:6px solid #a2432f}
+h1{font:700 clamp(28px,5vw,42px)/1.28 Georgia,"Songti SC",serif;margin:4px 0 12px}p{line-height:1.7}label{font-weight:bold}input{display:block;margin:12px 0 22px;max-width:100%;font:inherit}button{padding:13px 18px;background:#214a40;color:#fff7e4;font:600 16px/1.3 inherit;border:1px solid #214a40;cursor:pointer}button:disabled{background:#b7bcaa;cursor:default}
+#status{min-height:24px;white-space:pre-line;color:#304d40}#status.error{color:#9b3526}code{font:600 1em monospace}footer{margin-top:26px;padding-top:14px;border-top:1px solid #c5b899;color:#586955;font-size:14px}a{color:#245344}
+</style>
+<main>
+  <h1>导出航行配置</h1>
+  <p>在 Excel 中保存修改，选择这份工作簿。校验通过后下载 <code>balance.js</code>，替换游戏目录的同名文件，再刷新游戏并重新出航。</p>
+  <label for="source">航行数值配表（.xlsx）</label>
+  <input id="source" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+  <p id="status" role="status" aria-live="polite">等待选择工作簿。</p>
+  <button id="download" type="button" disabled>下载 balance.js</button>
+  <footer>在本机转换。<a href="航行数值配表.xlsx" download>打开随附工作簿</a>　<a href="../index.html">返回航线选择</a></footer>
+</main>
+<script src="../balance.js"></script>
+<script>
+'use strict';
+const base=window.SAIL_CONFIG;
+const fileInput=document.getElementById('source'),button=document.getElementById('download'),statusLine=document.getElementById('status');
+const decoder=new TextDecoder();
+const requireValue=(condition,message)=>{if(!condition)throw new Error(message);};
+let downloadText='',revision=0;
+
+// XLSX is a ZIP container of XML sheets. Read the central directory so Office
+// files using data descriptors work as well as ordinary stored/deflated entries.
+async function openWorkbook(file) {
+  requireValue(file.size<20*1024*1024,'文件过大。请选择航行配置工作簿。');
+  const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer);
+  const word=p=>view.getUint16(p,true),dword=p=>view.getUint32(p,true);
+  let end=bytes.length-22;
+  while(end>=Math.max(0,bytes.length-65557)&&dword(end)!==0x06054b50)end--;
+  requireValue(end>=0 && end>=bytes.length-65557,'无法识别 XLSX。请在 Excel 中另存为 .xlsx。');
+  const directory=new Map();
+  let cursor=dword(end+16);
+  for(let i=0;i<word(end+10);i++){
+    requireValue(dword(cursor)===0x02014b50,'工作簿目录损坏。');
+    const nameLength=word(cursor+28),extra=word(cursor+30),comment=word(cursor+32);
+    const name=decoder.decode(bytes.subarray(cursor+46,cursor+46+nameLength));
+    directory.set(name,{method:word(cursor+10),compressed:dword(cursor+20),size:dword(cursor+24),local:dword(cursor+42)});
+    cursor+=46+nameLength+extra+comment;
+  }
+  async function xml(name) {
+    const e=directory.get(name);requireValue(e,'工作簿缺少 '+name);
+    requireValue(e.size<8*1024*1024,'工作表过大。请只保留航行配表。');
+    const p=e.local;requireValue(dword(p)===0x04034b50,'无法读取工作表。');
+    const start=p+30+word(p+26)+word(p+28);
+    let content=bytes.subarray(start,start+e.compressed);
+    if(e.method===8){
+      requireValue(typeof DecompressionStream==='function','请使用支持本地 XLSX 解压的新版浏览器。');
+      content=new Uint8Array(await new Response(new Blob([content]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    }else requireValue(e.method===0,'当前文件使用了不支持的压缩格式。');
+    const result=new DOMParser().parseFromString(decoder.decode(content),'application/xml');
+    requireValue(!result.getElementsByTagName('parsererror').length,'工作表 XML 无法读取。');
+    return result;
+  }
+  const tags=(parent,tag)=>Array.from(parent.getElementsByTagNameNS('*',tag));
+  const parts=tags(await xml('xl/_rels/workbook.xml.rels'),'Relationship');
+  const paths=new Map(parts.map(rel=>[rel.getAttribute('Id'),new URL(rel.getAttribute('Target'),'https://local.invalid/xl/workbook.xml').pathname.slice(1)]));
+  const book=tags(await xml('xl/workbook.xml'),'sheet'),sheets=new Map();
+  for(const sheet of book){
+    const link=Array.from(sheet.attributes).find(a=>a.localName==='id');
+    sheets.set(sheet.getAttribute('name'),paths.get(link?.value));
+  }
+  const shared=directory.has('xl/sharedStrings.xml')
+    ? tags(await xml('xl/sharedStrings.xml'),'si').map(si=>tags(si,'t').map(e=>e.textContent).join('')):[];
+  return async name=>{
+    requireValue(sheets.has(name),'工作簿缺少「'+name+'」页。');
+    const data=new Map();
+    for(const c of tags(await xml(sheets.get(name)),'c')){
+      const key=c.getAttribute('r'),type=c.getAttribute('t');
+      const value=tags(c,'v')[0]?.textContent;
+      if(tags(c,'f').length){data.set(key,{formula:true});continue}
+      if(type==='s')data.set(key,shared[Number(value)]);
+      else if(type==='inlineStr')data.set(key,tags(c,'t').map(e=>e.textContent).join(''));
+      else if(type==='str')data.set(key,value);
+      else if(value!=null && value!=='')data.set(key,Number(value));
+    }
+    return data;
+  };
+}
+
+function tableReader(name,data,ids) {
+  function cell(col,row){return data.get(col+row);}
+  function rows() {
+    const found=new Map();
+    for(const [key,id] of data){
+      if(!/^B[0-9]+$/.test(key) || !ids.includes(id))continue;
+      requireValue(!found.has(id),name+'：编号重复 '+id);
+      found.set(id,Number(key.slice(1)));
+    }
+    for(const id of ids)requireValue(found.has(id),name+'：缺少编号 '+id);
+    return found;
+  }
+  function num(col,row,min,max,integer=false){
+    const n=cell(col,row);
+    requireValue(typeof n==='number' && Number.isFinite(n) && n>=min && n<=max && (!integer||Number.isInteger(n)),
+      name+'!'+col+row+' 需要'+min+' 至 '+max+' 的'+(integer?'整数':'数值')+'。');
+    return n;
+  }
+  return {cell,num,rows:rows()};
+}
+async function convert(file) {
+  requireValue(base,'请将本页和数值配表放在游戏目录的「数值配表」子目录。');
+  const get=await openWorkbook(file), result=JSON.parse(JSON.stringify(base));
+  const [r,m,e,b,g]=await Promise.all(['航线','操船','海况','箱型','货物'].map(get));
+  const routeIds=['singapore','yokohama','busan'],boxes=['dry','reefer','tank','flat'];
+  const goods=Object.keys(base.cargo),events=Object.keys(base.events);
+  const limits={baseKnots:[1,60],laneSpeed:[0.1,12],steadySpeed:[0.1,1],immunity:[0,30],leadIn:[0,120],
+    leadOut:[0,120],hitRadius:[0.5,0.9],maxDamageRate:[0,1],intactBelow:[0,1],severeFrom:[0,1],
+    deadZone:[0,45],fullTilt:[1,90]};
+  const mr=tableReader('操船',m,Object.keys(limits));
+  for(const [key,row] of mr.rows)result.motion[key]=mr.num('C',row,...limits[key]);
+  requireValue(result.motion.fullTilt>result.motion.deadZone,'满舵角度需要大于起响应角度。');
+  requireValue(result.motion.intactBelow<result.motion.severeFrom,'完好阈值需要小于明显受损阈值。');
+  const er=tableReader('海况',e,events);
+  for(const [key,row] of er.rows){
+    const ev=result.events[key];
+    ev.points=er.num('D',row,0,100,true);ev.steadyPoints=er.num('E',row,0,100,true);
+    ev.speed=er.num('F',row,0.1,3);ev.duration=er.num('G',row,0,30);ev.pull=er.num('H',row,0,5);
+    requireValue(ev.steadyPoints<=ev.points,'稳航扣损点不能高于正常航行。');
+    if(key==='boost')requireValue(ev.points===0 && ev.speed>=1,'顺流浪脊应提供无损加速。');
+    if(key==='reef')requireValue(ev.speed<=1,'触礁后的速度倍率应不高于巡航。');
+  }
+  const br=tableReader('箱型',b,boxes);
+  for(const [key,row] of br.rows){
+    const box=result.boxes[key];
+    box.fee=br.num('D',row,0,10000,true);box.collision=br.num('E',row,0,5);
+    box.agility=br.num('F',row,0.1,3);box.drift=br.num('G',row,0,1);
+    box.preset=Array.from('HIJK',c=>br.cell(c,row)).filter(x=>x!==undefined && x!=='');
+    requireValue(box.preset.length>0 && box.preset.every(x=>goods.includes(x)),'请检查 '+box.name+' 的货物编号。');
+    requireValue(key!=='tank'||new Set(box.preset).size===1,'罐式箱只可装一种液料。');
+  }
+  const rr=tableReader('航线',r,routeIds);
+  for(const route of result.routes){
+    const row=rr.rows.get(route.id);
+    route.seconds=rr.num('F',row,5,900);route.groups=rr.num('G',row,1,500,true);route.warning=rr.num('H',row,0.1,30);
+    route.freight=rr.num('I',row,0,10000,true);route.doubleChance=rr.num('J',row,0,1);
+    route.market={};
+    const maxSpeed=Math.max(1,...Object.values(result.events).map(v=>v.speed));
+    const minTurn=result.motion.laneSpeed*Math.min(...Object.values(result.boxes).map(v=>v.agility));
+    requireValue(route.warning>=2/minTurn+0.22,route.port+' 的预告不足以让最慢箱型横跨两道。请增加预告时间或横移速度。');
+    requireValue(result.motion.leadIn>=route.warning*maxSpeed,route.port+' 的起航缓冲不足以显示首组预告。');
+    const span=route.seconds-result.motion.leadIn-result.motion.leadOut;
+    const gap=span/Math.max(1,route.groups-1)*0.76/maxSpeed;
+    requireValue(span>=0 && (route.groups===1 || gap>=route.warning),route.port+' 的航时、组数或预告设置过密。请减少组数或延长航时。');
+  }
+  const gr=tableReader('货物',g,goods);
+  for(const [key,row] of gr.rows){
+    const cargo=result.cargo[key];
+    cargo.base=gr.num('D',row,0,10000,true);cargo.cost=gr.num('E',row,0,10000,true);cargo.fragility=gr.num('F',row,0,5);cargo.fit={};
+    Array.from('GHIJ').forEach((c,i)=>{
+      if(gr.cell(c,row)!==undefined && gr.cell(c,row)!=='')cargo.fit[boxes[i]]=gr.num(c,row,0.01,10);
+    });
+    Array.from('KLM').forEach((c,i)=>{
+      const factor=gr.num(c,row,0,10);if(factor!==1)result.routes.find(r=>r.id===routeIds[i]).market[key]=factor;
+    });
+  }
+  for(const [key,box] of Object.entries(result.boxes)){
+    requireValue(box.preset.every(id=>result.cargo[id].fit[key]>0),box.name+' 的舱单有禁装货物，请检查倍率空格。');
+  }
+  return result;
+}
+fileInput.addEventListener('change',async()=>{
+  const run=++revision;downloadText='';button.disabled=true;statusLine.className='';
+  if(!fileInput.files[0]){statusLine.textContent='等待选择工作簿。';return}
+  statusLine.textContent='正在读取参数…';
+  try{
+    const config=await convert(fileInput.files[0]);if(run!==revision)return;
+    downloadText='// 航行数值配表导出。\nwindow.SAIL_CONFIG = '+JSON.stringify(config,null,2)+';\n';
+    statusLine.textContent='校验通过。'+config.routes.map(route=>route.port+' '+route.seconds+' 秒').join('，')+'。';
+    button.disabled=false;
+  }catch(error){if(run===revision){statusLine.className='error';statusLine.textContent=error.message||'无法读取该文件。'}}
+});
+button.addEventListener('click',()=>{
+  if(!downloadText)return;
+  const url=URL.createObjectURL(new Blob([downloadText],{type:'text/javascript;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download='balance.js';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+});
+</script>
+</html>

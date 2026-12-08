@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 430" fill="none">
+  <title>冷藏箱 · 鲜度守护</title>
+  <ellipse cx="268" cy="391" rx="184" ry="17" fill="#102d28" opacity=".24"/>
+  <g stroke="#213e34" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m162 307-9 53m139-40 13 49" stroke-width="19"/>
+    <path d="m143 354 31 4 7 28-73-5q-2-20 35-27Z" fill="#4c6150"/>
+    <path d="m294 361 29-6q35 17 34 33l-73 5Z" fill="#4c6150"/>
+    <path d="m113 375 62 5m117 7 58-5" stroke="#c6b981" stroke-width="3"/>
+    <circle cx="157" cy="344" r="10" fill="#b5b48e"/>
+    <circle cx="303" cy="349" r="10" fill="#b5b48e"/>
+    <path d="M122 240Q72 234 64 174m353 59q52 14 35 58" stroke-width="19"/>
+    <circle cx="80" cy="221" r="11" fill="#9f9f77"/>
+    <circle cx="448" cy="262" r="11" fill="#9f9f77"/>
+    <path d="M57 185q-28-10-25-29 2-14 17-14-13-27 2-33 14-4 24 24 4-17 16-12 15 7 6 30-3 26-40 34Z" fill="#f2dfae"/>
+    <path d="m51 145 15 15m5-25 10 17m-35 9 11 8" stroke-width="3"/>
+    <path d="M441 285q24-10 32 7 21-1 19 16-2 11-18 16-6 21-27 13-22-7-20-23-5-20 14-29Z" fill="#f2dfae"/>
+    <path d="m445 303 14 15m1-21 14 14m-35 4 10 10" stroke-width="3"/>
+    <path d="M109 126 197 63l225 29-88 65Z" fill="#b7c7b9"/>
+    <path d="m334 157 88-65v185l-88 65Z" fill="#547c7c"/>
+    <path d="m109 126 225 31v185l-225-31Z" fill="#83a4a1"/>
+    <path d="m122 143 198 27v156l-198-27Z" fill="#a6bbb0" stroke-width="3"/>
+    <path d="m359 151v156m22-173v157m22-174v157" stroke="#416361" stroke-width="4"/>
+    <path d="m142 154v138m29-134v138m113-122v139m25-136v138" stroke="#6b8d83" stroke-width="3"/>
+    <path d="m117 131 215 32 82-61m-298 202 215 31 83-62" stroke="#dce2bf" stroke-width="3"/>
+    <path d="m149 113 223 29m-201-45 220 29m-198-45 221 29" stroke="#7d9e91" stroke-width="3"/>
+    <path d="m113 131 3 17 16 2m181 14 16 3v18m-213 106v15l16 3m182 21 15 3v-17m76-212 12-9v17m-12 161 12-9v-14" stroke-width="8"/>
+    <path d="m354 218 47-35v37l-47 35Z" fill="#d6d7b5" stroke="none"/>
+    <path d="m365 219 24-17m-24 30 24-17" stroke="#65857a" stroke-width="3"/>
+    <path d="m349 165 61-44v118l-61 44Z" fill="#d5d8ba" stroke-width="4"/>
+    <ellipse cx="379" cy="194" rx="19" ry="29" transform="rotate(23 379 194)" fill="#51766e" stroke-width="4"/>
+    <ellipse cx="379" cy="194" rx="12" ry="21" transform="rotate(23 379 194)" fill="#263f38" stroke-width="2"/>
+    <path d="m379 176 1 36m-11-23 21 10m-22 7 23-23m-33 63 43-31m-43 43 43-31" stroke="#aabca6" stroke-width="3"/>
+    <path d="m198 88 23-3 19 13-17 17-23-3-12-12Z" fill="#e3e3bf" stroke-width="2"/>
+    <path d="m207 89 15 22m-19-11 22-4m-13-8 2 23" stroke="#62867c" stroke-width="3"/>
+    <path d="m154 188 31-4m54 14 31 10" stroke-width="7"/>
+    <ellipse cx="175" cy="220" rx="9" ry="17" fill="#213e34" stroke="none"/>
+    <ellipse cx="252" cy="230" rx="9" ry="17" fill="#213e34" stroke="none"/>
+    <circle cx="178" cy="214" r="3" fill="#fff0c4" stroke="none"/>
+    <circle cx="255" cy="224" r="3" fill="#fff0c4" stroke="none"/>
+    <path d="M175 267q38 26 78 10-18 39-43 34-23-4-35-44Z" fill="#213e34"/>
+    <path d="M201 302q17-15 34-5-18 16-34 5Z" fill="#b95b3a" stroke="none"/>
+    <path d="m143 247 16 2m-15 7 14 2m109 4 15 2m-15 6 14 2" stroke="#ad613b" stroke-width="3"/>
+  </g>
+</svg>

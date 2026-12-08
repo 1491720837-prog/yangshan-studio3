@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 104" width="48" height="104">
+  <title>航道外的引航艇</title>
+  <path d="M24 3C34 12 42 28 43 49l-3 43-6 8H13L7 92 5 50C6 29 13 12 24 3z" fill="#824d38" stroke="#344b46" stroke-width="2"/>
+  <path d="M24 9C32 17 37 33 38 47L35 89H13l-3-42c1-14 6-29 14-38z" fill="#c59a67" stroke="#e7d5a5" stroke-width="1.5"/>
+  <path d="m14 39 10-9 10 9-1 32-4 5H16z" fill="#ede0bc" stroke="#526557" stroke-width="2"/>
+  <path d="m16 42 8-5 8 5v8H16z" fill="#395b58"/>
+  <path d="M17 53h15v15H17z" fill="#dfcba0" stroke="#9a8c6e"/>
+  <path d="M17 78h14v9H17z" fill="#41655e"/><path d="M25 18v10" stroke="#566153" stroke-width="2"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 214">
+  <title>横滨航线沿岸 · 港湾防波堤</title>
+  <path d="M0-4h50l-5 23 19 18 1 50-14 26 9 19-29 56-2 27H0Z" fill="#c1b995" stroke="#a8b9a0" stroke-width="7"/>
+  <path d="M0 0h40l-5 20 17 21 1 42-16 31 8 20-26 52-3 28H0Z" fill="#718773"/>
+  <path d="m46 95 60 9 33-26 6 6-36 31-65-11" fill="#a69876" stroke="#62766b" stroke-width="2"/>
+  <path d="m46 96 60 9 34-26 2 2-35 28-62-10Z" fill="#d2c8a8"/>
+  <g fill="none" stroke="#667a6c" stroke-width="1.2"><path d="m61 99-1 6m15-4-1 6m15-3-1 6m15-4-1 5m11-11 4 5m5-13 4 5m5-13 4 5"/></g>
+  <path d="m133 81-3-4 5-15 4 1 1 15-1 3z" fill="#ede2b8" stroke="#65756a" stroke-width="1.2"/>
+  <path d="m133 69 6 1 .2 4-7.8-.8z" fill="#af6751"/><path d="m134 63 1-3 4 .6 1 3z" fill="#7b5d4f"/>
+  <path d="M17 12q-8 11-10 22m24 18L14 74m11 6-7 12m-2 59 10-18" fill="none" stroke="#9ca48a" stroke-width="3"/>
+</svg>

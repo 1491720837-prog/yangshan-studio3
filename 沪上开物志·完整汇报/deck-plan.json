@@ -1,0 +1,78 @@
+{
+  "deck": {
+    "title": "沪上开物志",
+    "slide_count": 11,
+    "main_slide_count": 10,
+    "appendix_count": 1,
+    "audience": "设计学院学生面向项目合作方",
+    "direction": "A",
+    "style": "复古工业海报，适量新粗野主义；原有字体与配色，6/3/1px线条层级、纸色相框与硬边偏移阴影，紧凑隐藏导航",
+    "palette": {
+      "paper": "#f4e8d2",
+      "ink": "#153a30",
+      "red": "#c74729",
+      "gold": "#efb34e"
+    },
+    "source_policy": "整体游戏以原策划为准；两个独立原型按当前实现；真实港口采用馆方史料与可核验公开资料",
+    "no_video": true,
+    "review_skill": "https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md",
+    "copy_policy": "正式、自然、准确；区分设计方案、独立原型与预期理解；第02页采用用户指定全文"
+  },
+  "slides": [
+    {
+      "number": 1,
+      "title": "沪上开物志：从洋山出发",
+      "role": "main"
+    },
+    {
+      "number": 2,
+      "title": "从洋山港出发，连接世界",
+      "role": "main"
+    },
+    {
+      "number": 3,
+      "title": "自动化港口如何运转",
+      "role": "main"
+    },
+    {
+      "number": 4,
+      "title": "成为一只集装箱：一段完整的运输故事",
+      "role": "main"
+    },
+    {
+      "number": 5,
+      "title": "用户旅程图：从展馆进入，再回看工业",
+      "role": "main"
+    },
+    {
+      "number": 6,
+      "title": "从真实工业到游戏体验",
+      "role": "main"
+    },
+    {
+      "number": 7,
+      "title": "装货小游戏：货物归组与箱型适配",
+      "role": "main"
+    },
+    {
+      "number": 8,
+      "title": "从堆场到船上：装船与选港",
+      "role": "main"
+    },
+    {
+      "number": 9,
+      "title": "扬帆出海：航行与到港",
+      "role": "main"
+    },
+    {
+      "number": 10,
+      "title": "让一只集装箱连接世界",
+      "role": "main"
+    },
+    {
+      "number": 11,
+      "title": "馆方资料、公开资料及图片来源",
+      "role": "appendix"
+    }
+  ]
+}
