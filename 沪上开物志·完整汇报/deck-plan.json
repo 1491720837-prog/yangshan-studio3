@@ -13,7 +13,7 @@
       "red": "#c74729",
       "gold": "#efb34e"
     },
-    "source_policy": "整体游戏以原策划为准；两个独立原型按当前实现；真实港口采用馆方史料与可核验公开资料",
+    "source_policy": "第 7、9 页以完整游戏实录为准，独立原型保留在附录；真实港口采用馆方史料与可核验公开资料",
     "no_video": true,
     "review_skill": "https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md",
     "copy_policy": "正式、自然、准确；区分设计方案、独立原型与预期理解；第02页采用用户指定全文"
@@ -36,7 +36,7 @@
     },
     {
       "number": 4,
-      "title": "成为一只集装箱：一段完整的运输故事",
+      "title": "水泵工单：能否赶上明天的试装？",
       "role": "main"
     },
     {
