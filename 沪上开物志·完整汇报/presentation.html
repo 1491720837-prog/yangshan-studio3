@@ -1826,11 +1826,25 @@ body{font-variant-numeric:tabular-nums}
 @media screen{.deck-footer{border-top:2px solid var(--ink);box-shadow:0 -3px 0 #153a3012}}
 @media print{.museum-visual,.reality-images figure,.screenshot-frame,.shipment-film,.story-flow article{box-shadow:none}}
 
-</style></head><body><header class="deck-header"><a class="brand" data-go="intro" href="#intro"><span class="brand-mark"><span class="direction-icon icon-two-way" aria-hidden="true"></span></span>沪上开物志</a><nav aria-label="汇报章节"><button data-chapter-go="context" data-compact="背景">背景与港口</button><button data-chapter-go="experience" data-compact="体验">故事与体验</button><button data-chapter-go="games" data-compact="原型">两个小游戏</button><button data-chapter-go="closing" data-compact="结尾">连接世界</button><button data-chapter-go="appendix" data-compact="附录">资料来源</button></nav><button aria-label="切换全屏" class="fullscreen-button" id="fullscreen" title="全屏（F）"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button></header><div class="chrome-edge-top" aria-hidden="true"></div><div class="chrome-edge-bottom" aria-hidden="true"></div><main class="deck-viewport" id="deck-viewport"><div class="deck-canvas" id="deck-canvas">
+.poster-cover a.play-link{text-decoration:none;pointer-events:auto;cursor:pointer;position:relative;z-index:3}
+.poster-cover a.play-link:is(:focus-visible,:hover){outline:4px solid var(--ink);outline-offset:5px;transform:rotate(0)}
+#voyage .paper-voyage{display:none}
+@media print{
+ .slide:last-of-type{break-after:auto;page-break-after:auto}
+ #voyage .voyage-layout{display:none!important}
+ #voyage .paper-voyage{display:grid!important;grid-template-columns:repeat(3,1fr);gap:24px;align-content:center}
+ #voyage .paper-voyage article{border-top:6px solid var(--ink);padding-top:20px}
+ #voyage .paper-voyage h3{font-size:34px;color:var(--ink);margin:0 0 20px}
+ #voyage .paper-voyage img{display:block;width:100%;border:3px solid var(--ink)}
+ #voyage .paper-voyage p{font-size:25px;line-height:1.55;margin:20px 0 0}
+ .play-link b,.game-caption a,.voyage-links{display:none!important}
+ .play-link:after{content:"洋山 → 新加坡";color:var(--paper-mat);font-size:24px;font-weight:800}
+}
+</style></head><body><header class="deck-header"><a class="brand" data-go="intro" href="#intro"><span class="brand-mark"><span class="direction-icon icon-two-way" aria-hidden="true"></span></span>沪上开物志</a><nav aria-label="汇报章节"><button data-chapter-go="context" data-compact="背景">背景与港口</button><button data-chapter-go="experience" data-compact="体验">故事与体验</button><button data-chapter-go="games" data-compact="游戏">游戏试玩</button><button data-chapter-go="closing" data-compact="结尾">连接世界</button><button data-chapter-go="appendix" data-compact="附录">资料来源</button></nav><button aria-label="切换全屏" class="fullscreen-button" id="fullscreen" title="全屏（F）"><svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg></button></header><div class="chrome-edge-top" aria-hidden="true"></div><div class="chrome-edge-bottom" aria-hidden="true"></div><main class="deck-viewport" id="deck-viewport"><div class="deck-canvas" id="deck-canvas">
 <section id="intro" class="slide intro-slide poster-cover final-cover" data-chapter="context" data-layout="hero" data-role="Hook" data-theme="light" data-title="沪上开物志：从洋山出发" aria-label="沪上开物志封面">
   <div class="slide-body">
     <div class="cover-topline"><strong>STUDIO 3</strong><span>项目最终汇报</span><i></i><small>COLLEGE OF DESIGN AND INNOVATION · TONGJI UNIVERSITY</small></div>
-    <div class="cover-title-band"><div class="cover-title-copy"><p class="cover-kicker">洋山集装箱航行记</p><h1>沪上开物志</h1><p class="cover-lead">以集装箱为叙事主线，<br>连接港口作业、海上运输与展馆体验。</p></div><div class="cover-stamp"><span>下一站</span><b>世界</b><small>一只箱子 · 一次远行</small></div></div>
+    <div class="cover-title-band"><div class="cover-title-copy"><p class="cover-kicker">洋山集装箱航行记</p><h1>沪上开物志</h1><p class="cover-lead">以集装箱为叙事主线，<br>连接港口作业、海上运输与展馆体验。</p></div><a class="cover-stamp play-link" href="../完整游戏/index.html" target="_blank" rel="noopener"><span>洋山港出发</span><b>试玩完整游戏 ↗</b><small>装箱 · 选港 · 航行 · 开箱</small></a></div>
     <img class="cover-crane-cutout" src="images/01-cover-crane.png" alt="原汇报中的岸桥插画" data-image-slot="01-crane-16x9" data-slot-ratio="16:9">
     <figure class="cover-art"><img src="images/01-cover-art.png" alt="原汇报中的洋山港岸桥、集装箱与货轮工业插画" data-image-slot="01-hero-21x9" data-slot-ratio="21:9"><figcaption><b>YANGSHAN</b><span>洋山港 · 集装箱运输的出发节点</span></figcaption></figure>
     <div class="cover-footer"><p>集装箱运输叙事 · 港口作业认知 · 展馆互动体验</p><span class="cover-index">01 / 10</span></div>
@@ -1868,10 +1882,10 @@ body{font-variant-numeric:tabular-nums}
 
 <section id="story" class="slide final-slide" data-chapter="experience" data-layout="process" data-role="Mechanism" data-theme="light" data-title="成为一只集装箱：一段完整的运输故事" aria-labelledby="story-title">
  <div class="slide-body">
-  <div class="slide-heading"><div class="chapter"><span>04</span><b>故事与设定</b></div><div><h2 id="story-title">成为一只集装箱：一段完整的运输故事</h2><p>以集装箱第一视角组织箱型识别、装货、装船选港、航行与成交。</p></div></div>
+  <div class="slide-heading"><div class="chapter"><span>04</span><b>故事与设定</b></div><div><h2 id="story-title">成为一只集装箱：一段完整的运输故事</h2><p>抽取箱型，整理货架，为装好的货物选择目的港，航行到港后开箱验货。</p></div></div>
   <div class="final-content">
    <div class="story-intro"><div class="story-promise"><p>四类箱型，对应不同的装载条件与运输策略。</p><span>玩家随机获得箱型，在货物适配、目的港选择与航行操作之间连续决策。</span></div><div class="box-cast"><figure><img src="../装货小游戏/assets/characters/dry.svg" alt="普通干货箱角色"><figcaption>普通干货箱</figcaption></figure><figure><img src="../装货小游戏/assets/characters/reefer.svg" alt="冷藏箱角色"><figcaption>冷藏箱</figcaption></figure><figure><img src="../装货小游戏/assets/characters/tank.svg" alt="罐式箱角色"><figcaption>罐式箱</figcaption></figure><figure><img src="../装货小游戏/assets/characters/flat.svg" alt="框架箱角色"><figcaption>框架箱</figcaption></figure></div></div>
-   <div class="story-flow"><article><small>01</small><h3>认识箱型</h3><p>随机抽取箱型，<br>查看适配与限制。</p><footer>箱型限定适配货物，<br>形成差异化策略。</footer></article><article><small>02</small><h3>货架整理</h3><p>同格集齐三件同款，<br>确认装入或退回。</p><footer>记录装箱清单、<br>货值与采购成本。</footer></article><article><small>03</small><h3>装船选港</h3><p>观看接箱与吊装，<br>再选择目的港。</p><footer>比较市场需求、<br>运费与航行难度。</footer></article><article><small>04</small><h3>航行避障</h3><p>横移避障，<br>按需稳航。</p><footer>记录航行受损，<br>影响到港货值。</footer></article><article><small>05</small><h3>到港结算</h3><p>自动成交，<br>查看货况与净利润。</p><footer>汇总成交额、费用<br>与净利润排名。</footer></article></div>
+   <div class="story-flow"><article><small>01</small><h3>认识箱型</h3><p>随机抽取箱型，<br>查看适配与限制。</p><footer>箱型限定适配货物，<br>形成差异化策略。</footer></article><article><small>02</small><h3>货架整理</h3><p>同格集齐三件同款，<br>自动装入或退回。</p><footer>记录装箱清单、<br>货值与采购成本。</footer></article><article><small>03</small><h3>装船选港</h3><p>观看接箱与吊装，<br>再选择目的港。</p><footer>比较市场需求、<br>运费与航行难度。</footer></article><article><small>04</small><h3>航行避障</h3><p>横移避障，<br>按需稳航。</p><footer>记录航行受损，<br>影响到港货值。</footer></article><article><small>05</small><h3>到港结算</h3><p>到港后开箱，<br>查看货损与净利润。</p><footer>展开账单，<br>核对收入与支出。</footer></article></div>
    <p class="story-lastline">箱型影响装载策略，目的港与航行结果共同决定最终收益。</p>
   </div>
   <div class="source-line"><span>整体故事与流程：《沪上开物志·洋山集装箱航行记游戏策划案》§2、§3.1–3.7（P1）。</span><span>整体游戏方案</span></div>
@@ -1885,14 +1899,14 @@ body{font-variant-numeric:tabular-nums}
    <div class="journey-phases"><span>体验阶段</span><span class="offline">展馆发现</span><span class="bridge">扫码衔接</span><span class="online">手机游戏体验</span><span class="offline">回归展馆</span></div>
    <div class="journey-table">
     <div class="journey-rowlabel">七个触点</div><div class="journey-stage"><small>01</small>发现展项</div><div class="journey-stage"><small>02</small>扫码进入</div><div class="journey-stage"><small>03</small>认识箱型</div><div class="journey-stage"><small>04</small>整理装货</div><div class="journey-stage"><small>05</small>装船出海</div><div class="journey-stage"><small>06</small>到港回执</div><div class="journey-stage"><small>07</small>回看港口</div>
-    <div class="journey-rowlabel">场景</div><div class="journey-picture"><i class="journey-tile journey-0" role="img" aria-label="观众观看港口模型"></i></div><div class="journey-picture"><i class="journey-tile journey-1" role="img" aria-label="观众用手机扫描展签入口"></i></div><div class="journey-picture"><i class="journey-tile journey-2" role="img" aria-label="观众在手机上进入游戏"></i></div><div class="journey-picture"><i class="journey-tile journey-4" role="img" aria-label="手机游戏中的操作与反馈示意"></i></div><div class="journey-picture"><img src="洋山港游戏/assets/ship-scene.jpg" alt="箱子随货轮离港的项目插画" class="journey-tile journey-photo"></div><div class="journey-picture"><img src="images/09-arrival-receipt.png" alt="手机到港回执的实际界面" class="journey-tile journey-photo" data-image-slot="05-feedback-1x1" data-slot-ratio="1:1"></div><div class="journey-picture"><i class="journey-tile journey-6" role="img" aria-label="观众返回展馆参观"></i></div>
+    <div class="journey-rowlabel">场景</div><div class="journey-picture"><i class="journey-tile journey-0" role="img" aria-label="观众观看港口模型"></i></div><div class="journey-picture"><i class="journey-tile journey-1" role="img" aria-label="观众用手机扫描展签入口"></i></div><div class="journey-picture"><i class="journey-tile journey-2" role="img" aria-label="观众在手机上进入游戏"></i></div><div class="journey-picture"><i class="journey-tile journey-4" role="img" aria-label="手机游戏中的操作与反馈示意"></i></div><div class="journey-picture"><img src="洋山港游戏/assets/ship-scene.jpg" alt="箱子随货轮离港的项目插画" class="journey-tile journey-photo"></div><div class="journey-picture"><img src="images/play-result.jpg" alt="手机到港回执的实际界面" class="journey-tile journey-photo" data-image-slot="05-feedback-1x1" data-slot-ratio="1:1"></div><div class="journey-picture"><i class="journey-tile journey-6" role="img" aria-label="观众返回展馆参观"></i></div>
     <div class="journey-rowlabel">接触界面</div><div class="journey-cell">展品、模型<br>港口影像</div><div class="journey-cell">展签二维码<br>手机入口</div><div class="journey-cell">箱型身份卡<br>能力与限制</div><div class="journey-cell">货架界面<br>装箱清单</div><div class="journey-cell">接驳画面<br>海图与航道</div><div class="journey-cell">货况、成交单<br>大屏结果展示</div><div class="journey-cell">设备模型<br>真实港口图文</div>
     <div class="journey-rowlabel">观众行为</div><div class="journey-cell journey-action">观察港口展项，<br>识别设备与场景。</div><div class="journey-cell journey-action">扫描展签二维码，<br>进入手机游戏。</div><div class="journey-cell journey-action">抽取箱型，<br>查看能力与限制。</div><div class="journey-cell journey-action">依据适配信息，<br>整理并装载货物。</div><div class="journey-cell journey-action">观看装船并选港，<br>操控船舶航行。</div><div class="journey-cell journey-action">查看货况与收益，<br>对照操作结果。</div><div class="journey-cell journey-action">回看设备模型，<br>对应运输环节。</div>
     <div class="journey-rowlabel">预期感受</div><div class="journey-feeling">好奇</div><div class="journey-feeling">尝试意愿</div><div class="journey-feeling">代入</div><div class="journey-feeling">投入</div><div class="journey-feeling">紧张与期待</div><div class="journey-feeling">完成感</div><div class="journey-feeling">重新观察</div>
    </div>
    <div class="journey-return"><b>体验回环 <span class="direction-icon icon-return" aria-hidden="true"></span></b><span>将游戏中的运输环节与展馆设备对应，帮助观众识别设备分工及其在完整流程中的位置。</span></div>
   </div>
-  <div class="source-line"><span>体验流程与预期感受为设计方案；插画为场景示意。</span><span>单点扫码进入 · 手机与大屏衔接</span></div>
+  <div class="source-line"><span>体验流程与预期感受为设计方案；插画为场景示意。</span><span>展馆联动方案 · 扫码与大屏展示</span></div>
  </div>
 </section>
 
@@ -1917,20 +1931,20 @@ body{font-variant-numeric:tabular-nums}
  <div class="slide-body">
   <div class="slide-heading"><div class="chapter"><span>07</span><b>装货小游戏</b></div><div><h2 id="loading-title">装货小游戏</h2><p>以货物归组与装载反馈，呈现箱型适配对装载策略的影响。</p></div></div>
   <div class="final-content loading-layout">
-   <div class="loading-main"><figure class="screenshot-frame"><img class="zoomable" src="images/07-loading-game.png" alt="装货小游戏实际运行截图：九个三位货格、货物归组、倒计时、出港货值及装载进度" data-image-slot="07-loading-main-16x9" data-slot-ratio="16:9"></figure><div class="game-caption"><b>同格三件同款自动归组，并根据箱型适配结果装载或退回。</b><a href="../装货小游戏/index.html" target="_blank" rel="noopener">打开装货原型 <span class="direction-icon icon-external" aria-hidden="true"></span></a></div></div>
-   <aside class="loading-aside"><span class="prototype-tag">已实现的独立原型 · 装货整理</span><figure class="screenshot-frame"><img class="zoomable" src="images/07-container-skills.png" alt="普通干货箱技能档案实际截图：适配货物加成、折价与禁装限制" data-image-slot="07-skills-16x9" data-slot-ratio="16:9"></figure><div class="loading-rules"><div><strong>45 秒</strong><p>限时整理货架，<br>装载上限为 <b>10 批</b>。</p></div><div><strong>归组操作</strong><p>将货物移至其他货格空位，<br>同格三件同款自动归组。</p></div><div><strong>适配反馈</strong><p>适配货物获得货值加成；<br>折价货物降低货值，禁装货物退回。</p></div></div></aside>
+   <div class="loading-main"><figure class="screenshot-frame"><img class="zoomable" src="images/play-rack.jpg" alt="九个货格中的首步提示，亮框和箭头标出货物与目标空位" data-image-slot="07-loading-main-16x9" data-slot-ratio="16:9"></figure><div class="game-caption"><b>先点亮起的货物，再点箭头指向的空位，完成第一批装箱。</b><a href="../完整游戏/index.html" target="_blank" rel="noopener">试玩完整游戏 <span class="direction-icon icon-external" aria-hidden="true"></span></a></div></div>
+   <aside class="loading-aside"><span class="prototype-tag">装货准备 · 查看箱型</span><figure class="screenshot-frame"><img class="zoomable" src="images/play-pick.jpg" alt="抽取箱型后查看适配货物及倍率" data-image-slot="07-skills-16x9" data-slot-ratio="16:9"></figure><div class="loading-rules"><div><strong>45 秒</strong><p>首次移动后开始计时，<br>最多装载 <b>10 批</b>。</p></div><div><strong>归组操作</strong><p>同格三件同款自动归组，<br>装入一批后可提前封箱。</p></div><div><strong>适配反馈</strong><p>适配货物获得货值加成；<br>折价货物降低货值，禁装货物退回。</p></div></div></aside>
   </div>
-  <div class="source-line"><span>画面：本项目装货小游戏本地实际运行，2026-12-08；交互与数值按当前原型呈现（G1）。</span><span>身份识别 <span class="direction-icon" aria-hidden="true"></span> 技能档案 <span class="direction-icon" aria-hidden="true"></span> 货架整理 <span class="direction-icon" aria-hidden="true"></span> 货运清单</span></div>
+  <div class="source-line"><span>完整游戏实录（G3）· 箱型卡与首步装货提示。</span><span>身份识别 <span class="direction-icon" aria-hidden="true"></span> 箱型卡 <span class="direction-icon" aria-hidden="true"></span> 货架整理 <span class="direction-icon" aria-hidden="true"></span> 货运清单</span></div>
  </div>
 </section>
 
-<section id="shipment" class="slide final-slide" data-chapter="experience" data-layout="process" data-role="Process" data-theme="light" data-title="从堆场到船上：装船与选港" aria-labelledby="shipment-title">
+<section id="shipment" class="slide final-slide" data-chapter="games" data-layout="process" data-role="Process" data-theme="light" data-title="从堆场到船上：装船与选港" aria-labelledby="shipment-title">
  <div class="slide-body">
-  <div class="slide-heading"><div class="chapter"><span>08</span><b>装船与选港</b></div><div><h2 id="shipment-title">从堆场到船上：装船与选港</h2><p>装货清单作为运输信息，经过港区接驳与装船，进入目的港选择环节。</p></div></div>
+  <div class="slide-heading"><div class="chapter"><span>08</span><b>装船与选港</b></div><div><h2 id="shipment-title">从堆场到船上：装船与选港</h2><p>封箱后，集装箱从堆场运至岸边。装船完成后，玩家从三条航线中选择一条。</p></div></div>
   <div class="final-content">
    <figure class="shipment-film"><img src="洋山港游戏/assets/port-paint.webp" alt="沿用项目港区工业插画：AGV、岸桥与箱船，示意策划中的接箱装船场景"><figcaption class="shipment-beats"><div><b>01</b><span>AGV 到位 · 集装箱交接</span></div><div><b>02</b><span>吊具锁闭 · 提箱跨越船舷</span></div><div><b>03</b><span>集装箱落船 · 进入选港</span></div></figcaption></figure>
-   <div class="shipment-choice"><article><h3>装载信息衔接后续运输</h3><p>箱型、货物清单、出港货值与采购成本，<br>共同构成后续选港和成交的依据。</p><div class="small-route"><span>封箱</span><i><span class="direction-icon" aria-hidden="true"></span></i><span>港区接驳</span><i><span class="direction-icon" aria-hidden="true"></span></i><span>岸桥吊装</span></div></article><article><h3>目的港选择依据</h3><p>比较目的港需求、固定运费与航行难度，<br>结合当前货物清单选择航线。</p><div class="small-route"><span>新加坡</span><span>横滨</span><span>釜山</span></div></article></div>
-   <div class="ink-band"><b>叙事衔接</b><p>港区接驳与吊装连接装货和航行两个阶段，使箱体视角与连续运输流程保持一致。</p></div>
+   <div class="shipment-choice"><article><h3>封箱后自动装船</h3><p>箱型、货物清单、出港货值与采购成本，<br>共同构成后续选港和成交的依据。</p><div class="small-route"><span>封箱</span><i><span class="direction-icon" aria-hidden="true"></span></i><span>港区接驳</span><i><span class="direction-icon" aria-hidden="true"></span></i><span>岸桥吊装</span></div></article><article><h3>目的港选择依据</h3><p>先比较三港的无损预计净利，<br>再查看各航线的运费、航时和障碍数量。</p><div class="small-route"><span>新加坡</span><span>横滨</span><span>釜山</span></div></article></div>
+   <div class="ink-band"><b>选港示例</b><p>新加坡航程最短，需时 60 秒，运费 34 币。釜山需时 180 秒，运费 16 币，沿途障碍更多。</p></div>
   </div>
   <div class="source-line"><span>整体游戏策划 §3.4–3.5（P1）；设备分工参照 S1、S2。港区画面为沿用的项目插画。</span><span>整体游戏方案</span></div>
  </div>
@@ -1939,16 +1953,21 @@ body{font-variant-numeric:tabular-nums}
 <section id="voyage" class="slide final-slide" data-chapter="games" data-layout="image-annotation" data-role="Proof" data-theme="light" data-title="扬帆出海：航行与到港" aria-labelledby="voyage-title">
  <div class="slide-body">
   <div class="slide-heading"><div class="chapter"><span>09</span><b>航行小游戏</b></div><div><h2 id="voyage-title">扬帆出海：航行与到港</h2><p>通过选港、体感操舵与到港结算，呈现运输决策及其对货况和收益的影响。</p></div></div>
+  <div class="final-content paper-voyage">
+   <article><h3>01　选港</h3><img src="images/play-route.jpg" alt="选定新加坡"><p>冷藏箱装入一批冰鲜虾。选择新加坡航线，航时 60 秒，运费 34 币，无损预计净利 28 币。</p></article>
+   <article><h3>02　航行</h3><img src="images/play-sail.jpg" alt="航行途中"><p>在三条航道间切换，避开礁石和旋涡。遇到白浪时按住稳航减速，减少穿浪损失。</p></article>
+   <article><h3>03　开箱结算</h3><img src="images/play-result.jpg" alt="到港净利 16 币"><p>冰鲜虾货损 10%，成交额降至 108 币。扣除采购 42 币、作业 16 币和运费 34 币，净赚 16 币。</p></article>
+  </div>
   <div class="final-content voyage-layout">
    <div class="voyage-view"><div class="voyage-tabs" role="tablist" aria-label="航行体验的三个阶段"><button id="voyage-tab-0" type="button" role="tab" aria-selected="true" aria-controls="voyage-panel-0" data-voyage-step="0"><small>01</small>选港</button><button id="voyage-tab-1" type="button" role="tab" aria-selected="false" aria-controls="voyage-panel-1" data-voyage-step="1" tabindex="-1"><small>02</small>体感操舵与避障</button><button id="voyage-tab-2" type="button" role="tab" aria-selected="false" aria-controls="voyage-panel-2" data-voyage-step="2" tabindex="-1"><small>03</small>到港结算</button></div>
-    <figure id="voyage-panel-0" class="screenshot-frame voyage-panel" role="tabpanel" aria-labelledby="voyage-tab-0"><img class="zoomable" src="images/09-port-selection.png" alt="航行小游戏实际选港截图：新加坡、横滨、釜山，海图、市场快讯、运费和预计净利" data-image-slot="09-route-choice-16x9" data-slot-ratio="16:9"></figure>
-    <figure id="voyage-panel-1" class="screenshot-frame voyage-panel" role="tabpanel" aria-labelledby="voyage-tab-1" hidden><img class="zoomable" src="images/09-sailing-game.png" alt="航行小游戏实际海上截图：三条水道、货轮、海面信号、航速、扣损与预计净利" data-image-slot="09-sailing-16x9" data-slot-ratio="16:9"></figure>
-    <figure id="voyage-panel-2" class="screenshot-frame voyage-panel" role="tabpanel" aria-labelledby="voyage-tab-2" hidden><img class="zoomable" src="images/09-arrival-receipt.png" alt="同一趟新加坡航行的真实到港回执：货况、航时、累计扣损与净利润" data-image-slot="09-receipt-16x9" data-slot-ratio="16:9"></figure>
-    <div class="voyage-links"><span>点击游戏截图可放大查看</span><a href="../航行体感游戏/index.html" target="_blank" rel="noopener">打开航行原型 <span class="direction-icon icon-external" aria-hidden="true"></span></a></div>
+    <figure id="voyage-panel-0" class="screenshot-frame voyage-panel" role="tabpanel" aria-labelledby="voyage-tab-0"><img class="zoomable" src="images/play-route.jpg" alt="选港界面，对比三条航线的时长和无损预计净利" data-image-slot="09-route-choice-16x9" data-slot-ratio="16:9"></figure>
+    <figure id="voyage-panel-1" class="screenshot-frame voyage-panel" role="tabpanel" aria-labelledby="voyage-tab-1" hidden><img class="zoomable" src="images/play-sail.jpg" alt="洋山至新加坡航行实录，三个航道和稳航按钮" data-image-slot="09-sailing-16x9" data-slot-ratio="16:9"></figure>
+    <figure id="voyage-panel-2" class="screenshot-frame voyage-panel" role="tabpanel" aria-labelledby="voyage-tab-2" hidden><img class="zoomable" src="images/play-result.jpg" alt="同一趟新加坡航行的开箱结果、货损与净利润" data-image-slot="09-receipt-16x9" data-slot-ratio="16:9"></figure>
+    <div class="voyage-links"><span>点击游戏截图可放大查看</span><a href="../完整游戏/index.html" target="_blank" rel="noopener">试玩完整游戏 <span class="direction-icon icon-external" aria-hidden="true"></span></a></div>
    </div>
-   <aside class="voyage-aside"><span class="prototype-tag">已实现的独立原型 · 航行体验</span><h3 id="voyage-step-title">目的港选择与收益预估</h3><p id="voyage-step-copy" class="voyage-step-detail">展示三港市场需求、固定运费与无损预计净利，依据当前货单选择目的港。</p><div class="voyage-insight"><h4 id="voyage-insight-title">决策依据</h4><p id="voyage-insight-copy">箱型与货单影响适配收益，市场需求和运费形成不同目的港之间的比较依据。</p></div><div class="voyage-control-guide" hidden><div class="phone-steer"><svg viewBox="0 0 100 90" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="28" y="9" width="44" height="70" rx="5" transform="rotate(-12 50 44)"/><path d="M43 65h10M18 24 8 32l12 4M82 57l10-8-12-3M9 32q0-14 13-22m69 39q0 15-13 22"/></svg><span>左右倾斜控制横移<br>稳航降低航速与穿浪损耗</span></div><p class="voyage-input-note">支持触控与方向键操作。<br>货损实时影响预计净利。</p><div class="sea-signals"><figure><img src="../航行体感游戏/art/reef.svg" alt="礁石"><figcaption>礁石</figcaption></figure><figure><img src="../航行体感游戏/art/wave.svg" alt="白浪"><figcaption>白浪</figcaption></figure><figure><img src="../航行体感游戏/art/whirlpool.svg" alt="旋涡"><figcaption>旋涡</figcaption></figure><figure><img src="../航行体感游戏/art/current.svg" alt="顺流"><figcaption>顺流</figcaption></figure></div></div></aside>
+   <aside class="voyage-aside"><span class="prototype-tag">航行与结算</span><h3 id="voyage-step-title">目的港选择与收益预估</h3><p id="voyage-step-copy" class="voyage-step-detail">切换目的港，查看本批货物的无损预计净利、当地需求及航行难度。</p><div class="voyage-insight"><h4 id="voyage-insight-title">决策依据</h4><p id="voyage-insight-copy">三条航线共用装箱时的货单。目的港的收购价格和运费会改变预计净利。</p></div><div class="voyage-control-guide" hidden><div class="phone-steer"><svg viewBox="0 0 100 90" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><rect x="28" y="9" width="44" height="70" rx="5" transform="rotate(-12 50 44)"/><path d="M43 65h10M18 24 8 32l12 4M82 57l10-8-12-3M9 32q0-14 13-22m69 39q0 15-13 22"/></svg><span>左右倾斜控制横移<br>稳航降低航速与穿浪损耗</span></div><p class="voyage-input-note">支持触控与方向键操作。<br>按住空格键稳航。</p><div class="sea-signals"><figure><img src="../航行体感游戏/art/reef.svg" alt="礁石"><figcaption>礁石</figcaption></figure><figure><img src="../航行体感游戏/art/wave.svg" alt="白浪"><figcaption>白浪</figcaption></figure><figure><img src="../航行体感游戏/art/whirlpool.svg" alt="旋涡"><figcaption>旋涡</figcaption></figure><figure><img src="../航行体感游戏/art/current.svg" alt="顺流"><figcaption>顺流</figcaption></figure></div></div></aside>
   </div>
-  <div class="source-line"><span>当前航行独立原型（G2）· 2026-12-08 实际运行截图；所示为桌面画面。</span><span>选港决策 <span class="direction-icon" aria-hidden="true"></span> 航行操控 <span class="direction-icon" aria-hidden="true"></span> 收益结算</span></div>
+  <div class="source-line"><span>完整游戏实录（G3）· 同一航次的选港、航行与开箱结果。</span><span>选港决策 <span class="direction-icon" aria-hidden="true"></span> 航行操控 <span class="direction-icon" aria-hidden="true"></span> 收益结算</span></div>
  </div>
 </section>
 
@@ -1964,9 +1983,9 @@ body{font-variant-numeric:tabular-nums}
     <div class="sources-column"><h3>馆方与整体方案</h3><article class="source-item"><b>M1 · 工业发展脉络</b><a href="../上海工业馆官方参考资料_Codex/01_上海工业百年历程概述_2024拟过程稿.docx">《上海工业百年历程概述》</a><p>馆方提供，2024 拟过程稿。第四、第五单元记载洋山深水港及四期码头的建设节点。</p></article><article class="source-item"><b>M2 · 馆方时间线图</b><a href="../上海工业馆官方参考资料_Codex/05_工业发展时间线_2012至今.jpg">工业发展时间线：2012 至今</a><p>记载 2017 年洋山四期自动化码头开港，与 M1 共同构成工业发展背景资料。</p></article><article class="source-item"><b>P1 · 整体游戏策划</b><a href="../沪上开物志·洋山集装箱航行记游戏策划案.pdf">《洋山集装箱航行记游戏策划案》</a><p>首轮试玩版，第 1–4 页。涵盖箱型、装货、装船选港、航行、成交与排名。</p></article></div>
     <div class="sources-column"><h3>港口作业与照片</h3><article class="source-item"><b>S1 · 上港集团 / 2020-06-16</b><a href="https://shangdong.portshanghai.com.cn/gsjjOurCompany/738.jhtml" target="_blank" rel="noopener">尚东分公司：公司简介</a><p>四期开港时间、桥吊＋AGV＋轨道吊工艺及远程监管。第 3 页全景照片来源。</p></article><article class="source-item"><b>S2 · 振华重工 / 2021-05-31</b><a href="https://cn.zpmc.com/content/67659583006017c8000006ea" target="_blank" rel="noopener">洋山四期项目设备发运</a><p>双小车岸桥、中转平台、船侧与 AGV 侧交接及轨道吊作业。</p></article><article class="source-item"><b>S3 · 上港集团 / 2026-04-16</b><a href="https://shangdong.portshanghai.com.cn/xwtg/5111.jhtml" target="_blank" rel="noopener">洋山四期欧线升级首航</a><p>国际航线协作与船岸作业。第 3 页船岸作业照片来源。</p></article></div>
     <div class="sources-column"><h3>历史、腹地与箱型</h3><article class="source-item"><b>S4 · 上海市政府 / 2006-12-07</b><a href="https://www.shanghai.gov.cn/nw9822/20200906/0001-9822_185612.html" target="_blank" rel="noopener">上海港发展概况新闻发布会</a><p>确认洋山深水港区一期码头于 2005 年 12 月 10 日竣工开港。</p></article><article class="source-item"><b>S5 · 上海市政府 / 2021-06-23</b><a href="https://www.shanghai.gov.cn/202115zfwj/20210805/2525c0627ad24c36a5195c0dae5dc4d4.html" target="_blank" rel="noopener">《上海国际航运中心建设“十四五”规划》</a><p>上海港与江浙、长江流域腹地及国际航运枢纽的联系。</p></article><article class="source-item"><b>S6 · 中集宜客通</b><a href="https://cn.cimc-equilink.com/media/faq.html" target="_blank" rel="noopener">集装箱常见问题与产品分类</a><p>箱型分类与冷藏功能资料。游戏内适配倍率依据 P1 与 G1。</p></article></div>
-    <div class="sources-column"><h3>原型画面与插画</h3><article class="source-item"><b>G1 · 装货独立原型</b><a href="../装货小游戏/index.html" target="_blank" rel="noopener">装货小游戏：当前运行版本</a><p>第 7 页截图及规则依据。限时 45 秒，装载上限 10 批。</p></article><article class="source-item"><b>G2 · 航行独立原型</b><a href="../航行体感游戏/index.html" target="_blank" rel="noopener">航行体感游戏：当前运行版本</a><p>第 9 页为同一航次的选港、航行与到港截图。采集于 2026-12-08。</p></article><article class="source-item"><b>项目插画</b><strong>原汇报与现有游戏素材</strong><p>封面岸桥、旅程插画、箱型角色、港区与离港画面。插画用于场景表达，真实港口照片见第 3 页。</p></article></div>
+    <div class="sources-column"><h3>原型画面与插画</h3><article class="source-item"><b>G1 · 装货独立原型</b><a href="../装货小游戏/index.html" target="_blank" rel="noopener">装货小游戏：当前运行版本</a><p>独立试玩装货。</p></article><article class="source-item"><b>G2 · 航行独立原型</b><a href="../航行体感游戏/index.html" target="_blank" rel="noopener">航行体感游戏：当前运行版本</a><p>独立试玩航行。</p></article><article class="source-item"><b>G3 · 完整游戏</b><a href="../完整游戏/index.html" target="_blank" rel="noopener">洋山集装箱航行记 ↗</a><p>第 7、9 页实机截图与规则。</p></article><article class="source-item"><b>项目插画</b><strong>原汇报与现有游戏素材</strong><p>封面岸桥、旅程插画、箱型角色、港区与离港画面。插画用于场景表达，真实港口照片见第 3 页。</p></article></div>
    </div>
-   <p class="source-date">资料核验与游戏截图采集：2026-12-08。P1 对应整体设计方案，G1、G2 对应两个已实现的独立原型。</p>
+   <p class="source-date">资料核验于 2026-12-08。第 7、9 页截自 2026-12-09 的完整游戏，港区插画用于说明设备分工。</p>
   </div>
  </div>
 </section>
@@ -1989,9 +2008,9 @@ body{font-variant-numeric:tabular-nums}
  const zoom = document.querySelector('#image-zoom');
  let current = 0, voyageStep = 0, zoomFocus = null;
  const voyageText = [
-  ['目的港选择与收益预估','展示三港市场需求、固定运费与无损预计净利，依据当前货单选择目的港。','决策依据','箱型与货单影响适配收益，市场需求和运费形成不同目的港之间的比较依据。'],
+  ['目的港选择与收益预估','切换目的港，查看本批货物的无损预计净利、当地需求及航行难度。','决策依据','三条航线共用装箱时的货单。目的港的收购价格和运费会改变预计净利。'],
   ['体感操舵与海上避障','船舶自动前进，倾斜手机或点按航道横移。避开海面障碍，利用顺流提速。','',''],
-  ['到港验货与收益结算','按批次展示成交额、货损与费用，并汇总净利润；到港回执保留航行记录与叙事反馈。','结果反馈','将沿途受损与最终成交对应，说明运输过程对货物价值的影响。']
+  ['到港验货与收益结算','卸船后点击开箱，逐项核对货物与货损。展开账单，查看成交额、采购成本、作业费和运费。','结果反馈','这批冰鲜虾预计净赚 28 币。途中货损 10%，成交额减少 12 币，最终净赚 16 币。']
  ];
  function fit(){const box=viewport.getBoundingClientRect();document.documentElement.style.setProperty('--canvas-scale',Math.min(box.width/1600,box.height/900));}
  function showVoyage(step,focus=false){
